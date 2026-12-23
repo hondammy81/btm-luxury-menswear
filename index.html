@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BTM Luxury Menswear — Boys To Men</title><meta name="description" content="BTM Luxury Menswear. Suits, jalabiyas and traditional wear, made to your measurements."><style>
+*{box-sizing:border-box}body{margin:0;background:#141414;color:#f3ead8;font-family:Georgia,serif}button,input,select,textarea{font:inherit}
+#welcome{min-height:100svh;display:grid;place-items:center;text-align:center;background:linear-gradient(rgba(10,10,10,.55),rgba(10,10,10,.85)),url(images/suit.webp) center/cover;padding:24px}
+.logo{font-size:clamp(64px,16vw,140px);letter-spacing:.18em;color:#d4af37;margin:0}.tag{letter-spacing:.45em;text-transform:uppercase;color:#e8dcc0}
+.btn{background:#d4af37;color:#141414;border:0;padding:14px 28px;border-radius:999px;cursor:pointer;font-weight:bold}.ghost{background:transparent;color:#d4af37;border:1px solid #d4af37}
+nav{position:sticky;top:0;background:rgba(20,20,20,.94);display:flex;gap:14px;align-items:center;padding:12px 18px;z-index:5;overflow:auto;white-space:nowrap}nav b{color:#d4af37;letter-spacing:.2em}nav a{color:#f3ead8;text-decoration:none;font-size:14px}
+section{padding:56px 20px;max-width:1100px;margin:auto}h2{color:#d4af37;font-size:clamp(30px,6vw,48px)} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#1e1e1e;border:1px solid #3a3325;border-radius:18px;overflow:hidden}.card img{width:100%;height:340px;object-fit:cover}.card div{padding:18px}.price{color:#d4af37}
+label{display:block;margin:12px 0}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #554a33;background:#1e1e1e;color:#fff}
+.hidden{display:none}.note{color:#cbbf9f;font-size:14px}footer{padding:40px 20px;text-align:center;color:#cbbf9f}
+</style></head><body>
+<header id="welcome"><div><p class="tag">Boys To Men</p><h1 class="logo">BTM</h1><p>Luxury Menswear</p><p class="note">Suits · Jalabiyas · Traditional Wear</p><button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Enter</button></div></header>
+<nav><b>BTM</b><a href="#suits">Suits</a><a href="#jalabiyas">Jalabiyas</a><a href="#traditional">Traditional</a><a href="#measure">Measurements</a><a href="#cart">Cart (<span id="count">0</span>)</a><a href="#admin">Admin</a></nav>
+<section id="shop"><h2>The Collections</h2><p class="note">Placeholder designs for now. Real photos, style names and prices coming soon. Every piece is made to your measurements.</p><div class="grid" id="products"></div></section>
+<section id="measure"><h2>Submit Your Measurements</h2>
+<label>Category<select id="cat" onchange="showForm()"><option value="suit">Suit</option><option value="jalabiya">Jalabiya</option><option value="traditional">Traditional Wear</option></select></label>
+<div id="fields"></div>
+<label>Your name<input id="mname"></label><label>Phone / WhatsApp<input id="mphone"></label><label>Notes<textarea id="mnotes"></textarea></label>
+<button class="btn" onclick="sendMeasurements()">Send measurements on WhatsApp</button><p class="note" id="mstatus"></p></section>
+<section id="cart"><h2>Cart</h2><div id="cartItems"><p class="note">Your cart is empty.</p></div><button class="btn" onclick="checkout()">Order on WhatsApp</button><p class="note">No online payment yet. Payment is arranged on WhatsApp. Delivery details confirmed there too.</p><p class="note" id="cstatus"></p></section>
+<section id="admin"><h2>Admin</h2><label>WhatsApp number (with country code, e.g. 234...)<input id="wa" placeholder="Not set yet"></label><button class="btn ghost" onclick="saveWa()">Save number</button><p class="note">Saved on this device only. Until it is set, order buttons compose your full order summary ready to send.</p></section>
+<footer>BTM Luxury Menswear — Boys To Men</footer>
+<script>
+const products=[
+{id:'suits',name:'Classic Suit',cat:'Suits',img:'images/suit.webp',colours:'Charcoal, Navy, Black'},
+{id:'suits2',name:'Slim Fit Suit',cat:'Suits',img:'images/suit.webp',colours:'Grey, Burgundy, Navy'},
+{id:'jalabiyas',name:'Embroidered Jalabiya',cat:'Jalabiyas',img:'images/jalabiya.webp',colours:'White, Cream, Sky'},
+{id:'jalabiyas2',name:'Plain Jalabiya',cat:'Jalabiyas',img:'images/jalabiya.webp',colours:'White, Ash, Brown'},
+{id:'traditional',name:'Agbada Set',cat:'Traditional Wear',img:'images/agbada.webp',colours:'Navy/Gold, White, Wine'},
+{id:'traditional2',name:'Senator / Kaftan',cat:'Traditional Wear',img:'images/agbada.webp',colours:'Black, Olive, Cream'}];
+let cart=JSON.parse(localStorage.getItem('btmCart')||'[]');
+const forms={suit:['Chest','Waist','Shoulder','Sleeve length','Trouser waist','Trouser length','Height'],jalabiya:['Chest','Shoulder','Sleeve length','Full length','Height'],traditional:['Chest','Shoulder','Sleeve length','Top length','Trouser length','Cap size','Height']};
+function renderProducts(){document.getElementById('products').innerHTML=products.map((p,i)=>`<article class="card" id="${p.id}"><img src="${p.img}" alt="${p.name}"><div><small>${p.cat} · Placeholder design</small><h3>${p.name}</h3><p class="price">Price on request</p><p>Colours: ${p.colours}</p><button class="btn" onclick="add(${i})">Add to cart</button> <button class="btn ghost" onclick="orderOne(${i})">WhatsApp order</button></div></article>`).join('')}
+function renderCart(){document.getElementById('count').textContent=cart.length;document.getElementById('cartItems').innerHTML=cart.length?cart.map((p,i)=>`<p>${p.name} — Price on request <button class="btn ghost" onclick="removeItem(${i})">Remove</button></p>`).join(''):'<p class="note">Your cart is empty.</p>';localStorage.setItem('btmCart',JSON.stringify(cart))}
+function add(i){cart.push(products[i]);renderCart();alert(products[i].name+' added to cart')}
+function removeItem(i){cart.splice(i,1);renderCart()}
+function waNumber(){return localStorage.getItem('btmWa')||''}
+function saveWa(){localStorage.setItem('btmWa',document.getElementById('wa').value.replace(/[^0-9]/g,''));alert('WhatsApp number saved on this device')}
+function openWa(text,statusId){const n=waNumber();if(n){window.open('https://wa.me/'+n+'?text='+encodeURIComponent(text),'_blank')}else{document.getElementById(statusId).textContent='WhatsApp number still needs adding in Admin. Your order summary: '+text}}
+function orderOne(i){openWa('Hello BTM, I want to order: '+products[i].name+' ('+products[i].cat+'). Price on request. My measurements to follow.','cstatus')}
+function checkout(){if(!cart.length)return alert('Cart is empty');openWa('Hello BTM, my order:\n'+cart.map(p=>'- '+p.name+' ('+p.cat+')').join('\n')+'\nPrices on request. Measurements to follow.','cstatus')}
+function showForm(){const c=document.getElementById('cat').value;document.getElementById('fields').innerHTML=forms[c].map(f=>`<label>${f} (inches)<input data-m="${f}"></label>`).join('')}
+function sendMeasurements(){const c=document.getElementById('cat').value;const ms=[...document.querySelectorAll('[data-m]')].map(i=>i.dataset.m+': '+(i.value||'-')).join('\n');openWa(`Hello BTM, my measurements for ${c}:\nName: ${mname.value}\nPhone: ${mphone.value}\n${ms}\nNotes: ${mnotes.value}`,'mstatus')}
+document.getElementById('wa').value=waNumber();renderProducts();renderCart();showForm();
+</script></body></html>
