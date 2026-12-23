@@ -1,45 +1,314 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BTM Luxury Menswear — Boys To Men</title><meta name="description" content="BTM Luxury Menswear. Suits, jalabiyas and traditional wear, made to your measurements."><style>
-*{box-sizing:border-box}body{margin:0;background:#141414;color:#f3ead8;font-family:Georgia,serif}button,input,select,textarea{font:inherit}
-#welcome{min-height:100svh;display:grid;place-items:center;text-align:center;background:linear-gradient(rgba(10,10,10,.55),rgba(10,10,10,.85)),url(images/suit.webp) center/cover;padding:24px}
-.logo{font-size:clamp(64px,16vw,140px);letter-spacing:.18em;color:#d4af37;margin:0}.tag{letter-spacing:.45em;text-transform:uppercase;color:#e8dcc0}
-.btn{background:#d4af37;color:#141414;border:0;padding:14px 28px;border-radius:999px;cursor:pointer;font-weight:bold}.ghost{background:transparent;color:#d4af37;border:1px solid #d4af37}
-nav{position:sticky;top:0;background:rgba(20,20,20,.94);display:flex;gap:14px;align-items:center;padding:12px 18px;z-index:5;overflow:auto;white-space:nowrap}nav b{color:#d4af37;letter-spacing:.2em}nav a{color:#f3ead8;text-decoration:none;font-size:14px}
-section{padding:56px 20px;max-width:1100px;margin:auto}h2{color:#d4af37;font-size:clamp(30px,6vw,48px)} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:#1e1e1e;border:1px solid #3a3325;border-radius:18px;overflow:hidden}.card img{width:100%;height:340px;object-fit:cover}.card div{padding:18px}.price{color:#d4af37}
-label{display:block;margin:12px 0}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #554a33;background:#1e1e1e;color:#fff}
-.hidden{display:none}.note{color:#cbbf9f;font-size:14px}footer{padding:40px 20px;text-align:center;color:#cbbf9f}
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BTM Luxury Menswear — Boys To Men</title>
+<meta name="description" content="BTM Luxury Menswear. Suits, jalabiyas and traditional wear, made to your measurements.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#121212;color:#f3ead8;font-family:Georgia,'Times New Roman',serif}
+button,input,select,textarea{font:inherit}
+a{color:inherit}
+/* top bar */
+nav{position:sticky;top:0;z-index:20;background:rgba(18,18,18,.96);backdrop-filter:blur(8px);
+ display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid #332b1a;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.brand{background:none;border:0;cursor:pointer;color:#d4af37;letter-spacing:.22em;font-size:20px;font-weight:bold;padding:4px 8px 4px 2px}
+.brand small{display:block;font-size:8px;letter-spacing:.34em;color:#cbbf9f;font-weight:normal}
+nav .links{display:flex;gap:2px;margin-left:auto;align-items:center}
+nav .links button{background:none;border:0;color:#e8dcc0;cursor:pointer;font-size:13.5px;padding:8px 9px;border-radius:999px}
+nav .links button:hover{color:#d4af37}
+nav .links button.active{background:#d4af37;color:#141414;font-weight:bold}
+nav .admin-link{font-size:11px;color:#8a7f63;padding:8px 6px}
+/* views */
+.view{display:none;animation:fade .35s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* home welcome */
+#view-home{min-height:calc(100svh - 57px);display:none;place-items:center;text-align:center;
+ background:linear-gradient(rgba(8,8,8,.5),rgba(8,8,8,.88)),url(images/suit.webp) center 20%/cover;padding:40px 22px}
+#view-home.on{display:grid}
+.tag{letter-spacing:.5em;text-transform:uppercase;color:#e8dcc0;font-size:12px;margin:0}
+.logo{font-size:clamp(72px,18vw,150px);letter-spacing:.16em;color:#d4af37;margin:6px 0 0;line-height:1}
+.sub{font-size:clamp(18px,4vw,26px);letter-spacing:.28em;text-transform:uppercase;margin:10px 0}
+.rule{width:72px;height:1px;background:#d4af37;margin:22px auto}
+.home-note{color:#d8cbab;max-width:520px;margin:0 auto 26px;line-height:1.6}
+.collections{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{background:#d4af37;color:#141414;border:0;padding:13px 26px;border-radius:999px;cursor:pointer;font-weight:bold}
+.btn:hover{background:#e6c65a}
+.ghost{background:transparent;color:#d4af37;border:1px solid #d4af37}
+.ghost:hover{background:rgba(212,175,55,.12)}
+/* sections */
+section.page{padding:44px 20px 64px;max-width:1100px;margin:auto}
+.eyebrow{letter-spacing:.4em;text-transform:uppercase;color:#cbbf9f;font-size:11px;margin:0}
+h2{color:#d4af37;font-size:clamp(32px,7vw,52px);margin:8px 0 10px;line-height:1.1}
+.lede{color:#d8cbab;line-height:1.65;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:28px}
+.card{background:#1c1c1c;border:1px solid #3a3325;border-radius:20px;overflow:hidden}
+.card img{width:100%;height:360px;object-fit:cover;object-position:top;display:block}
+.card .body{padding:20px}
+.badge{display:inline-block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#141414;background:#cbbf9f;border-radius:999px;padding:3px 10px}
+.card h3{margin:12px 0 4px;font-size:22px}
+.price{color:#d4af37;font-size:17px;margin:4px 0}
+.colours{color:#cbbf9f;font-size:14px;margin:6px 0 0;line-height:1.5}
+.actions{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+.add-btn{align-self:flex-start;background:transparent;color:#f3ead8;border:1px solid #6b5d3a;
+ padding:8px 16px;border-radius:999px;cursor:pointer;font-size:13.5px}
+.add-btn:hover{border-color:#d4af37;color:#d4af37}
+.wa-btn{background:#1f7a4d;color:#fff;border:0;padding:13px 20px;border-radius:999px;cursor:pointer;font-weight:bold;width:100%}
+.wa-btn:hover{background:#25945e}
+/* measurements */
+.measure-wrap{max-width:760px}
+.cat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 8px}
+.cat-btn{background:#1c1c1c;border:1px solid #3a3325;color:#e8dcc0;border-radius:16px;padding:16px 8px;cursor:pointer;text-align:center}
+.cat-btn b{display:block;font-size:16px;margin-bottom:4px}
+.cat-btn span{font-size:11.5px;color:#a99a76;line-height:1.4;display:block}
+.cat-btn.active{border-color:#d4af37;background:#26200f;color:#d4af37}
+.panel{background:#1a1a1a;border:1px solid #3a3325;border-radius:22px;padding:26px 22px;margin-top:18px}
+.panel h3{margin:0 0 4px;color:#d4af37;font-size:22px}
+.panel .hint{color:#a99a76;font-size:13.5px;line-height:1.6;margin:0 0 18px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+@media(max-width:560px){.fields{grid-template-columns:1fr 1fr}.cat-row{grid-template-columns:1fr 1fr 1fr}}
+label{display:block;font-size:13px;color:#d8cbab;letter-spacing:.04em}
+input,select,textarea{width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid #554a33;background:#121212;color:#fff}
+input:focus,textarea:focus{outline:1px solid #d4af37;border-color:#d4af37}
+.full{grid-column:1/-1}
+.step{letter-spacing:.34em;text-transform:uppercase;font-size:10.5px;color:#a99a76;margin:26px 0 0}
+.note{color:#cbbf9f;font-size:14px;line-height:1.6}
+.status{margin-top:14px;color:#e8dcc0;background:#26200f;border:1px solid #554a33;border-radius:14px;padding:14px 16px;display:none;white-space:pre-wrap;font-size:14px;line-height:1.6}
+.status.on{display:block}
+/* cart */
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#1c1c1c;border:1px solid #3a3325;border-radius:16px;padding:16px 18px;margin-top:14px}
+.cart-item h4{margin:0 0 3px;font-size:18px}
+.remove{background:none;border:1px solid #6b5d3a;color:#cbbf9f;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}
+footer{padding:36px 20px 44px;text-align:center;color:#8a7f63;font-size:13px;border-top:1px solid #26200f}
+footer button{background:none;border:0;color:#d4af37;cursor:pointer;letter-spacing:.22em;font-size:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#d4af37;color:#141414;
+ padding:12px 22px;border-radius:999px;font-weight:bold;z-index:50;transition:transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.on{transform:translate(-50%,0)}
 </style></head><body>
-<header id="welcome"><div><p class="tag">Boys To Men</p><h1 class="logo">BTM</h1><p>Luxury Menswear</p><p class="note">Suits · Jalabiyas · Traditional Wear</p><button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Enter</button></div></header>
-<nav><b>BTM</b><a href="#suits">Suits</a><a href="#jalabiyas">Jalabiyas</a><a href="#traditional">Traditional</a><a href="#measure">Measurements</a><a href="#cart">Cart (<span id="count">0</span>)</a><a href="#admin">Admin</a></nav>
-<section id="shop"><h2>The Collections</h2><p class="note">Placeholder designs for now. Real photos, style names and prices coming soon. Every piece is made to your measurements.</p><div class="grid" id="products"></div></section>
-<section id="measure"><h2>Submit Your Measurements</h2>
-<label>Category<select id="cat" onchange="showForm()"><option value="suit">Suit</option><option value="jalabiya">Jalabiya</option><option value="traditional">Traditional Wear</option></select></label>
-<div id="fields"></div>
-<label>Your name<input id="mname"></label><label>Phone / WhatsApp<input id="mphone"></label><label>Notes<textarea id="mnotes"></textarea></label>
-<button class="btn" onclick="sendMeasurements()">Send measurements on WhatsApp</button><p class="note" id="mstatus"></p></section>
-<section id="cart"><h2>Cart</h2><div id="cartItems"><p class="note">Your cart is empty.</p></div><button class="btn" onclick="checkout()">Order on WhatsApp</button><p class="note">No online payment yet. Payment is arranged on WhatsApp. Delivery details confirmed there too.</p><p class="note" id="cstatus"></p></section>
-<section id="admin"><h2>Admin</h2><label>WhatsApp number (with country code, e.g. 234...)<input id="wa" placeholder="Not set yet"></label><button class="btn ghost" onclick="saveWa()">Save number</button><p class="note">Saved on this device only. Until it is set, order buttons compose your full order summary ready to send.</p></section>
-<footer>BTM Luxury Menswear — Boys To Men</footer>
+
+<nav>
+  <button class="brand" onclick="go('home')" aria-label="BTM home">BTM<small>Boys To Men</small></button>
+  <div class="links">
+    <button data-nav="home" onclick="go('home')">Home</button>
+    <button data-nav="suits" onclick="go('suits')">Suits</button>
+    <button data-nav="jalabiyas" onclick="go('jalabiyas')">Jalabiyas</button>
+    <button data-nav="traditional" onclick="go('traditional')">Traditional</button>
+    <button data-nav="measure" onclick="go('measure')">Measurements</button>
+    <button data-nav="cart" onclick="go('cart')">Cart (<span id="count">0</span>)</button>
+    <button class="admin-link" data-nav="admin" onclick="go('admin')">Admin</button>
+  </div>
+</nav>
+
+<!-- HOME / WELCOME -->
+<div class="view" id="view-home">
+  <div>
+    <p class="tag">Boys To Men</p>
+    <h1 class="logo">BTM</h1>
+    <p class="sub">Luxury Menswear</p>
+    <div class="rule"></div>
+    <p class="home-note">Suits, jalabiyas and traditional wear, cut to your measurements. Choose a collection to begin.</p>
+    <div class="collections">
+      <button class="btn" onclick="go('suits')">Suits</button>
+      <button class="btn ghost" onclick="go('jalabiyas')">Jalabiyas</button>
+      <button class="btn ghost" onclick="go('traditional')">Traditional Wear</button>
+    </div>
+  </div>
+</div>
+
+<!-- COLLECTIONS (one category per view) -->
+<section class="view page" id="view-suits">
+  <p class="eyebrow">Collection</p><h2>Suits</h2>
+  <p class="lede">Placeholder designs for now. Real photos, style names and prices are coming. Every suit is made to your measurements.</p>
+  <div class="grid" id="grid-suits"></div>
+</section>
+
+<section class="view page" id="view-jalabiyas">
+  <p class="eyebrow">Collection</p><h2>Jalabiyas</h2>
+  <p class="lede">Placeholder designs for now. Real photos, style names and prices are coming. Every jalabiya is made to your measurements.</p>
+  <div class="grid" id="grid-jalabiyas"></div>
+</section>
+
+<section class="view page" id="view-traditional">
+  <p class="eyebrow">Collection</p><h2>Traditional Wear</h2>
+  <p class="lede">Agbada, senator and kaftan sets. Placeholder designs for now, real photos, style names and prices are coming. Made to your measurements.</p>
+  <div class="grid" id="grid-traditional"></div>
+</section>
+
+<!-- MEASUREMENTS (its own section) -->
+<section class="view page" id="view-measure">
+  <div class="measure-wrap">
+    <p class="eyebrow">Made to measure</p><h2>Your Measurements</h2>
+    <p class="lede">Pick what you are ordering, fill in your measurements in inches, then send them to BTM on WhatsApp. A tailor will confirm everything with you there.</p>
+
+    <p class="step">Step 1 · What are you ordering?</p>
+    <div class="cat-row" id="catRow">
+      <button class="cat-btn active" data-cat="suit" onclick="setCat('suit')"><b>Suit</b><span>Jacket and trousers</span></button>
+      <button class="cat-btn" data-cat="jalabiya" onclick="setCat('jalabiya')"><b>Jalabiya</b><span>Full length robe</span></button>
+      <button class="cat-btn" data-cat="traditional" onclick="setCat('traditional')"><b>Traditional</b><span>Agbada, senator, kaftan</span></button>
+    </div>
+
+    <div class="panel">
+      <h3 id="formTitle">Suit measurements</h3>
+      <p class="hint" id="formHint">Measure over a light shirt. Keep the tape snug, not tight. All measurements in inches.</p>
+      <p class="step" style="margin-top:0">Step 2 · Your measurements</p>
+      <div class="fields" id="fields" style="margin-top:14px"></div>
+
+      <p class="step">Step 3 · Who are you?</p>
+      <div class="fields" style="margin-top:14px">
+        <label>Your name<input id="mname" autocomplete="name" placeholder="Full name"></label>
+        <label>Phone / WhatsApp<input id="mphone" autocomplete="tel" placeholder="e.g. 0803 000 0000"></label>
+        <label class="full">Notes for the tailor<textarea id="mnotes" rows="3" placeholder="Colour, style, occasion, delivery town..."></textarea></label>
+      </div>
+
+      <div style="margin-top:24px">
+        <button class="wa-btn" onclick="sendMeasurements()">Send measurements on WhatsApp</button>
+        <div class="status" id="mstatus"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART -->
+<section class="view page" id="view-cart">
+  <p class="eyebrow">Your order</p><h2>Cart</h2>
+  <div id="cartItems"></div>
+  <div style="max-width:520px;margin-top:26px">
+    <button class="wa-btn" onclick="checkout()">Order on WhatsApp</button>
+    <p class="note">No online payment yet. Payment and delivery are arranged with BTM on WhatsApp.</p>
+    <div class="status" id="cstatus"></div>
+  </div>
+</section>
+
+<!-- ADMIN (discreet, top bar only) -->
+<section class="view page" id="view-admin">
+  <p class="eyebrow">BTM only</p><h2>Admin</h2>
+  <div class="panel" style="max-width:560px">
+    <h3>WhatsApp order number</h3>
+    <p class="hint">This is the number every WhatsApp order button opens. Enter Tboy's WhatsApp number with country code, digits only, for example 2348012345678. Saved on this device. Until it is set, order buttons compose the full order summary and tell the customer the number is still being added. They never pretend to place an order.</p>
+    <label>WhatsApp number<input id="wa" inputmode="numeric" placeholder="Not set yet, e.g. 234..."></label>
+    <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn" onclick="saveWa()">Save number</button>
+      <button class="btn ghost" onclick="testWa()">Test on WhatsApp</button>
+    </div>
+    <div class="status" id="astatus"></div>
+  </div>
+  <p class="note" style="max-width:560px">Coming with real stock: logo, product photos, style names, prices, colours, sizes, delivery and payment details. Placeholder designs and price on request stay until then.</p>
+</section>
+
+<footer>
+  <button onclick="go('home')">BTM</button>
+  <p>BTM Luxury Menswear · Boys To Men<br>Suits · Jalabiyas · Traditional Wear</p>
+</footer>
+<div class="toast" id="toast"></div>
+
 <script>
 const products=[
-{id:'suits',name:'Classic Suit',cat:'Suits',img:'images/suit.webp',colours:'Charcoal, Navy, Black'},
-{id:'suits2',name:'Slim Fit Suit',cat:'Suits',img:'images/suit.webp',colours:'Grey, Burgundy, Navy'},
-{id:'jalabiyas',name:'Embroidered Jalabiya',cat:'Jalabiyas',img:'images/jalabiya.webp',colours:'White, Cream, Sky'},
-{id:'jalabiyas2',name:'Plain Jalabiya',cat:'Jalabiyas',img:'images/jalabiya.webp',colours:'White, Ash, Brown'},
-{id:'traditional',name:'Agbada Set',cat:'Traditional Wear',img:'images/agbada.webp',colours:'Navy/Gold, White, Wine'},
-{id:'traditional2',name:'Senator / Kaftan',cat:'Traditional Wear',img:'images/agbada.webp',colours:'Black, Olive, Cream'}];
-let cart=JSON.parse(localStorage.getItem('btmCart')||'[]');
-const forms={suit:['Chest','Waist','Shoulder','Sleeve length','Trouser waist','Trouser length','Height'],jalabiya:['Chest','Shoulder','Sleeve length','Full length','Height'],traditional:['Chest','Shoulder','Sleeve length','Top length','Trouser length','Cap size','Height']};
-function renderProducts(){document.getElementById('products').innerHTML=products.map((p,i)=>`<article class="card" id="${p.id}"><img src="${p.img}" alt="${p.name}"><div><small>${p.cat} · Placeholder design</small><h3>${p.name}</h3><p class="price">Price on request</p><p>Colours: ${p.colours}</p><button class="btn" onclick="add(${i})">Add to cart</button> <button class="btn ghost" onclick="orderOne(${i})">WhatsApp order</button></div></article>`).join('')}
-function renderCart(){document.getElementById('count').textContent=cart.length;document.getElementById('cartItems').innerHTML=cart.length?cart.map((p,i)=>`<p>${p.name} — Price on request <button class="btn ghost" onclick="removeItem(${i})">Remove</button></p>`).join(''):'<p class="note">Your cart is empty.</p>';localStorage.setItem('btmCart',JSON.stringify(cart))}
-function add(i){cart.push(products[i]);renderCart();alert(products[i].name+' added to cart')}
+ {name:'Classic Suit',cat:'suits',catName:'Suits',img:'images/suit.webp',colours:'Charcoal · Navy · Black'},
+ {name:'Slim Fit Suit',cat:'suits',catName:'Suits',img:'images/suit.webp',colours:'Grey · Burgundy · Navy'},
+ {name:'Embroidered Jalabiya',cat:'jalabiyas',catName:'Jalabiyas',img:'images/jalabiya.webp',colours:'White · Cream · Sky'},
+ {name:'Plain Jalabiya',cat:'jalabiyas',catName:'Jalabiyas',img:'images/jalabiya.webp',colours:'White · Ash · Brown'},
+ {name:'Agbada Set',cat:'traditional',catName:'Traditional Wear',img:'images/agbada.webp',colours:'Navy and gold · White · Wine'},
+ {name:'Senator / Kaftan',cat:'traditional',catName:'Traditional Wear',img:'images/agbada.webp',colours:'Black · Olive · Cream'}];
+
+const forms={
+ suit:{title:'Suit measurements',hint:'Measure over a light shirt. Keep the tape snug, not tight. All measurements in inches.',
+  fields:['Chest','Waist','Shoulder','Sleeve length','Jacket length','Trouser waist','Trouser length','Height']},
+ jalabiya:{title:'Jalabiya measurements',hint:'Full length is from the shoulder down to where you want the hem to sit. All measurements in inches.',
+  fields:['Chest','Shoulder','Sleeve length','Full length','Height']},
+ traditional:{title:'Traditional wear measurements',hint:'For agbada, senator and kaftan sets. Top length is shoulder to hem. All measurements in inches.',
+  fields:['Chest','Shoulder','Sleeve length','Top length','Trouser length','Cap size','Height']}};
+
+let cart=[]; try{cart=JSON.parse(localStorage.getItem('btmCart')||'[]')}catch(e){cart=[]}
+let currentCat='suit';
+
+function go(view){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+view));
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===view));
+  if(location.hash!=='#'+view) history.replaceState(null,'','#'+view);
+  window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(document.getElementById('view-'+v))go(v)});
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+
+function renderProducts(){
+  ['suits','jalabiyas','traditional'].forEach(cat=>{
+    document.getElementById('grid-'+cat).innerHTML=products
+      .map((p,i)=>({p,i})).filter(x=>x.p.cat===cat)
+      .map(({p,i})=>`<article class="card">
+        <img src="${p.img}" alt="${p.name}">
+        <div class="body">
+          <span class="badge">Placeholder design</span>
+          <h3>${p.name}</h3>
+          <p class="price">Price on request</p>
+          <p class="colours">Colours: ${p.colours}</p>
+          <div class="actions">
+            <button class="add-btn" onclick="add(${i})">+ Add to cart</button>
+            <button class="wa-btn" onclick="orderOne(${i})">WhatsApp order</button>
+          </div>
+        </div></article>`).join('');
+  });
+}
+function renderCart(){
+  document.getElementById('count').textContent=cart.length;
+  document.getElementById('cartItems').innerHTML=cart.length
+    ? cart.map((p,i)=>`<div class="cart-item"><div><h4>${p.name}</h4><span class="price">Price on request</span><div class="colours">${p.catName}</div></div><button class="remove" onclick="removeItem(${i})">Remove</button></div>`).join('')
+    : '<p class="note">Your cart is empty. Choose a collection above and add a piece.</p>';
+  try{localStorage.setItem('btmCart',JSON.stringify(cart))}catch(e){}
+}
+function add(i){cart.push(products[i]);renderCart();toast(products[i].name+' added to cart')}
 function removeItem(i){cart.splice(i,1);renderCart()}
-function waNumber(){return localStorage.getItem('btmWa')||''}
-function saveWa(){localStorage.setItem('btmWa',document.getElementById('wa').value.replace(/[^0-9]/g,''));alert('WhatsApp number saved on this device')}
-function openWa(text,statusId){const n=waNumber();if(n){window.open('https://wa.me/'+n+'?text='+encodeURIComponent(text),'_blank')}else{document.getElementById(statusId).textContent='WhatsApp number still needs adding in Admin. Your order summary: '+text}}
-function orderOne(i){openWa('Hello BTM, I want to order: '+products[i].name+' ('+products[i].cat+'). Price on request. My measurements to follow.','cstatus')}
-function checkout(){if(!cart.length)return alert('Cart is empty');openWa('Hello BTM, my order:\n'+cart.map(p=>'- '+p.name+' ('+p.cat+')').join('\n')+'\nPrices on request. Measurements to follow.','cstatus')}
-function showForm(){const c=document.getElementById('cat').value;document.getElementById('fields').innerHTML=forms[c].map(f=>`<label>${f} (inches)<input data-m="${f}"></label>`).join('')}
-function sendMeasurements(){const c=document.getElementById('cat').value;const ms=[...document.querySelectorAll('[data-m]')].map(i=>i.dataset.m+': '+(i.value||'-')).join('\n');openWa(`Hello BTM, my measurements for ${c}:\nName: ${mname.value}\nPhone: ${mphone.value}\n${ms}\nNotes: ${mnotes.value}`,'mstatus')}
-document.getElementById('wa').value=waNumber();renderProducts();renderCart();showForm();
+
+function waNumber(){try{return (localStorage.getItem('btmWa')||'').replace(/[^0-9]/g,'')}catch(e){return ''}}
+function saveWa(){
+  const n=document.getElementById('wa').value.replace(/[^0-9]/g,'');
+  try{localStorage.setItem('btmWa',n)}catch(e){}
+  const s=document.getElementById('astatus');s.classList.add('on');
+  s.textContent=n?('Saved. Every WhatsApp order button now opens wa.me/'+n+' with the order written out.')
+                 :'Cleared. Order buttons will compose the summary and say the number is still being added.';
+}
+function testWa(){
+  const n=waNumber();const s=document.getElementById('astatus');s.classList.add('on');
+  if(!n){s.textContent='No number saved yet. Enter Tboy WhatsApp number above and save first.';return}
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent('Hello BTM, testing the order number from the website.'),'_blank');
+}
+function openWa(text,statusId){
+  const n=waNumber();
+  if(n){window.open('https://wa.me/'+n+'?text='+encodeURIComponent(text),'_blank');return}
+  const s=document.getElementById(statusId);s.classList.add('on');
+  s.textContent='BTM WhatsApp number is still being added, so this cannot be sent yet. Your order is written out ready:\n\n'+text;
+  s.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function orderOne(i){
+  const p=products[i];
+  openWa('Hello BTM, I want to order: '+p.name+' ('+p.catName+'). Price on request. I will send my measurements next.','cstatus');
+  if(!waNumber()) go('cart');
+}
+function checkout(){
+  if(!cart.length){toast('Your cart is empty');return}
+  openWa('Hello BTM, my order:\n'+cart.map(p=>'- '+p.name+' ('+p.catName+')').join('\n')+'\nPrices on request. Measurements to follow.','cstatus');
+}
+
+function setCat(c){
+  currentCat=c;
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===c));
+  document.getElementById('formTitle').textContent=forms[c].title;
+  document.getElementById('formHint').textContent=forms[c].hint;
+  document.getElementById('fields').innerHTML=forms[c].fields
+    .map(f=>`<label>${f} (inches)<input data-m="${f}" inputmode="decimal" placeholder="—"></label>`).join('');
+}
+function sendMeasurements(){
+  const label={suit:'Suit',jalabiya:'Jalabiya',traditional:'Traditional wear'}[currentCat];
+  const ms=[...document.querySelectorAll('[data-m]')].map(i=>i.dataset.m+': '+(i.value.trim()||'—')).join('\n');
+  const name=document.getElementById('mname').value.trim();
+  const phone=document.getElementById('mphone').value.trim();
+  const notes=document.getElementById('mnotes').value.trim();
+  openWa(`Hello BTM, my measurements for ${label}:\nName: ${name||'—'}\nPhone: ${phone||'—'}\n${ms}\nNotes: ${notes||'—'}`,'mstatus');
+}
+
+document.getElementById('wa').value=waNumber();
+renderProducts();renderCart();setCat('suit');
+const start=location.hash.slice(1);
+go(document.getElementById('view-'+start)?start:'home');
 </script></body></html>
