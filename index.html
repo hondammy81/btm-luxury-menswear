@@ -25,14 +25,14 @@ nav .admin-link{font-size:11px;color:#8a7f63;padding:8px 6px}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* home welcome */
 #view-home{min-height:calc(100svh - 57px);display:none;place-items:center;text-align:center;
- background:linear-gradient(rgba(8,8,8,.5),rgba(8,8,8,.88)),url(images/suit.webp) center 20%/cover;padding:40px 22px}
+ background:linear-gradient(rgba(8,8,8,.5),rgba(8,8,8,.88)),url(images/home-hero.webp?v=20261224b) center 20%/cover;padding:40px 22px}
 #view-home.on{display:grid}
 .tag{letter-spacing:.5em;text-transform:uppercase;color:#e8dcc0;font-size:12px;margin:0}
 .logo{font-size:clamp(72px,18vw,150px);letter-spacing:.16em;color:#d4af37;margin:6px 0 0;line-height:1}
 .sub{font-size:clamp(18px,4vw,26px);letter-spacing:.28em;text-transform:uppercase;margin:10px 0}
 .rule{width:72px;height:1px;background:#d4af37;margin:22px auto}
 .home-note{color:#d8cbab;max-width:520px;margin:0 auto 26px;line-height:1.6}
-.collections{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.collections{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;position:relative;z-index:5}.collections .btn{position:relative;z-index:6;pointer-events:auto;touch-action:manipulation}
 .btn{background:#d4af37;color:#141414;border:0;padding:13px 26px;border-radius:999px;cursor:pointer;font-weight:bold}
 .btn:hover{background:#e6c65a}
 .ghost{background:transparent;color:#d4af37;border:1px solid #d4af37}
@@ -147,7 +147,7 @@ footer button{background:none;border:0;color:#d4af37;cursor:pointer;letter-spaci
     <div class="rule"></div>
     <p class="home-note">Suits, jalabiyas and traditional wear, cut to your measurements. Choose a collection to begin.</p>
     <div class="collections">
-      <button class="btn" onclick="go('collection')">Collection</button>
+      <button type="button" class="btn" id="homeCollectionBtn" onclick="go('collection');return false;">Collections</button>
       <button class="btn ghost" onclick="go('measure')">Measurements</button>
     </div>
   </div>
@@ -158,9 +158,9 @@ footer button{background:none;border:0;color:#d4af37;cursor:pointer;letter-spaci
   <p class="eyebrow">BTM Luxury Menswear</p><h2>Collection</h2>
   <p class="lede">Choose one collection. Each opens on its own screen.</p>
   <div class="choice-grid">
-    <button class="choice-card" onclick="go('suits')"><img src="images/suit-single-blazer.webp" alt="Suits"><div><h3>Suits</h3><p>Single blazer · Double breasted · Embroidered · Custom made</p></div></button>
-    <button class="choice-card" onclick="go('jalabiyas')"><img src="images/jalabiya-plain.webp" alt="Jalabiyas"><div><h3>Jalabiyas</h3><p>Plain · Embroidered · Custom</p></div></button>
-    <button class="choice-card" onclick="go('traditional')"><img src="images/traditional-agbada.webp" alt="Traditional wear"><div><h3>Traditional Wear</h3><p>Plain senator · Kaftan · Agbada · Custom</p></div></button>
+    <button class="choice-card" onclick="go('suits')"><img src="images/choice-suits.webp?v=20261224b" alt="Suits"><div><h3>Suits</h3><p>Single blazer · Double breasted · Embroidered · Custom made</p></div></button>
+    <button class="choice-card" onclick="go('jalabiyas')"><img src="images/choice-jalabiyas.webp?v=20261224b" alt="Jalabiyas"><div><h3>Jalabiyas</h3><p>Plain · Embroidered · Custom</p></div></button>
+    <button class="choice-card" onclick="go('traditional')"><img src="images/choice-traditional.webp?v=20261224b" alt="Traditional wear"><div><h3>Traditional Wear</h3><p>Plain senator · Kaftan · Agbada · Custom</p></div></button>
   </div>
 </section>
 
@@ -168,28 +168,28 @@ footer button{background:none;border:0;color:#d4af37;cursor:pointer;letter-spaci
 <section class="view page" id="view-suits">
   <p class="eyebrow">Collection</p><h2>Suits</h2>
   <p class="lede">Placeholder designs for now. Real photos, style names and prices are coming. Every suit is made to your measurements.</p>
-  <div class="filters" aria-label="Filter suits"><button class="filter-btn active" data-filter="suits" data-style="All" onclick="filterStyle('suits','All',this)">All</button><button class="filter-btn" data-filter="suits" data-style="Single Blazer" onclick="filterStyle('suits','Single Blazer',this)">Single Blazer</button><button class="filter-btn" data-filter="suits" data-style="Double Breasted" onclick="filterStyle('suits','Double Breasted',this)">Double Breasted</button><button class="filter-btn" data-filter="suits" data-style="Embroidered" onclick="filterStyle('suits','Embroidered',this)">Embroidered</button><button class="filter-btn" data-filter="suits" data-style="Custom Made" onclick="filterStyle('suits','Custom Made',this)">Custom Made</button><label>Colour <select id="colourFilter-suits" onchange="filterStyle('suits',activeStyle['suits'])"><option>All colours</option><option>Black</option><option>Navy</option><option>White</option><option>Cream</option><option>Charcoal</option><option>Wine</option></select></label></div>
+  <div class="filters" aria-label="Filter suits"><button class="filter-btn active" data-filter="suits" data-style="All" onclick="filterStyle('suits','All',this)">All</button><button class="filter-btn" data-filter="suits" data-style="Single Blazer" onclick="filterStyle('suits','Single Blazer',this)">Single Blazer</button><button class="filter-btn" data-filter="suits" data-style="Double Breasted" onclick="filterStyle('suits','Double Breasted',this)">Double Breasted</button><button class="filter-btn" data-filter="suits" data-style="Embroidered" onclick="filterStyle('suits','Embroidered',this)">Embroidered</button><button class="filter-btn" data-filter="suits" data-style="Custom Made" onclick="filterStyle('suits','Custom Made',this)">Custom Made</button><label>Colour <select id="colourFilter-suits" onchange="filterStyle('suits',activeStyle['suits'])"><option>All colours</option><option>Black</option><option>Navy</option><option>White</option><option>Cream</option><option>Charcoal</option><option>Wine</option><option>Sky</option><option>Burgundy</option><option>Olive</option><option>Grey</option></select></label></div>
   <div class="grid" id="grid-suits"></div>
 </section>
 
 <section class="view page" id="view-jalabiyas">
   <p class="eyebrow">Collection</p><h2>Jalabiyas</h2>
   <p class="lede">Placeholder designs for now. Real photos, style names and prices are coming. Every jalabiya is made to your measurements.</p>
-  <div class="filters" aria-label="Filter jalabiyas"><button class="filter-btn active" data-filter="jalabiyas" data-style="All" onclick="filterStyle('jalabiyas','All',this)">All</button><button class="filter-btn" data-filter="jalabiyas" data-style="Plain" onclick="filterStyle('jalabiyas','Plain',this)">Plain</button><button class="filter-btn" data-filter="jalabiyas" data-style="Embroidered" onclick="filterStyle('jalabiyas','Embroidered',this)">Embroidered</button><button class="filter-btn" data-filter="jalabiyas" data-style="Custom" onclick="filterStyle('jalabiyas','Custom',this)">Custom</button><label>Colour <select id="colourFilter-jalabiyas" onchange="filterStyle('jalabiyas',activeStyle['jalabiyas'])"><option>All colours</option><option>Black</option><option>Navy</option><option>White</option><option>Cream</option><option>Charcoal</option><option>Wine</option></select></label></div>
+  <div class="filters" aria-label="Filter jalabiyas"><button class="filter-btn active" data-filter="jalabiyas" data-style="All" onclick="filterStyle('jalabiyas','All',this)">All</button><button class="filter-btn" data-filter="jalabiyas" data-style="Plain" onclick="filterStyle('jalabiyas','Plain',this)">Plain</button><button class="filter-btn" data-filter="jalabiyas" data-style="Embroidered" onclick="filterStyle('jalabiyas','Embroidered',this)">Embroidered</button><button class="filter-btn" data-filter="jalabiyas" data-style="Custom" onclick="filterStyle('jalabiyas','Custom',this)">Custom</button><label>Colour <select id="colourFilter-jalabiyas" onchange="filterStyle('jalabiyas',activeStyle['jalabiyas'])"><option>All colours</option><option>Black</option><option>Navy</option><option>White</option><option>Cream</option><option>Charcoal</option><option>Wine</option><option>Sky</option><option>Burgundy</option><option>Olive</option><option>Grey</option></select></label></div>
   <div class="grid" id="grid-jalabiyas"></div>
 </section>
 
 <section class="view page" id="view-traditional">
   <p class="eyebrow">Collection</p><h2>Traditional Wear</h2>
   <p class="lede">Agbada, senator and kaftan sets. Placeholder designs for now, real photos, style names and prices are coming. Made to your measurements.</p>
-  <div class="filters" aria-label="Filter traditional"><button class="filter-btn active" data-filter="traditional" data-style="All" onclick="filterStyle('traditional','All',this)">All</button><button class="filter-btn" data-filter="traditional" data-style="Plain Senator" onclick="filterStyle('traditional','Plain Senator',this)">Plain Senator</button><button class="filter-btn" data-filter="traditional" data-style="Kaftan" onclick="filterStyle('traditional','Kaftan',this)">Kaftan</button><button class="filter-btn" data-filter="traditional" data-style="Agbada" onclick="filterStyle('traditional','Agbada',this)">Agbada</button><button class="filter-btn" data-filter="traditional" data-style="Custom" onclick="filterStyle('traditional','Custom',this)">Custom</button><label>Colour <select id="colourFilter-traditional" onchange="filterStyle('traditional',activeStyle['traditional'])"><option>All colours</option><option>Black</option><option>Navy</option><option>White</option><option>Cream</option><option>Charcoal</option><option>Wine</option></select></label></div>
+  <div class="filters" aria-label="Filter traditional"><button class="filter-btn active" data-filter="traditional" data-style="All" onclick="filterStyle('traditional','All',this)">All</button><button class="filter-btn" data-filter="traditional" data-style="Plain Senator" onclick="filterStyle('traditional','Plain Senator',this)">Plain Senator</button><button class="filter-btn" data-filter="traditional" data-style="Kaftan" onclick="filterStyle('traditional','Kaftan',this)">Kaftan</button><button class="filter-btn" data-filter="traditional" data-style="Agbada" onclick="filterStyle('traditional','Agbada',this)">Agbada</button><button class="filter-btn" data-filter="traditional" data-style="Custom" onclick="filterStyle('traditional','Custom',this)">Custom</button><label>Colour <select id="colourFilter-traditional" onchange="filterStyle('traditional',activeStyle['traditional'])"><option>All colours</option><option>Black</option><option>Navy</option><option>White</option><option>Cream</option><option>Charcoal</option><option>Wine</option><option>Sky</option><option>Burgundy</option><option>Olive</option><option>Grey</option></select></label></div>
   <div class="grid" id="grid-traditional"></div>
 </section>
 
 <section class="view page" id="view-product">
   <button class="filter-btn" onclick="go(currentProductCat)">← Back to collection</button>
   <div class="product-layout">
-    <img id="productImg" src="images/suit-single-blazer.webp" alt="Selected BTM style">
+    <img id="productImg" src="images/suit-single-blazer.webp?v=20261224b" alt="Selected BTM style">
     <div>
       <p class="eyebrow" id="productCat">Collection</p><h2 id="productName">Style</h2>
       <p class="price">Price on request</p>
@@ -326,17 +326,17 @@ footer button{background:none;border:0;color:#d4af37;cursor:pointer;letter-spaci
 
 <script>
 const products=[
- {name:'Single Blazer Suit',style:'Single Blazer',cat:'suits',catName:'Suits',img:'images/suit-single-blazer.webp',colours:'Charcoal · Navy · Black'},
- {name:'Double Breasted Suit',style:'Double Breasted',cat:'suits',catName:'Suits',img:'images/suit-double-breasted.webp',colours:'Navy · Black · Charcoal'},
- {name:'Embroidered Suit',style:'Embroidered',cat:'suits',catName:'Suits',img:'images/suit-embroidered.webp',colours:'Black · Wine · Navy'},
- {name:'Custom Made Suit',style:'Custom Made',cat:'suits',catName:'Suits',img:'images/suit-custom-made.webp',colours:'Your choice',custom:true},
- {name:'Plain Jalabiya',style:'Plain',cat:'jalabiyas',catName:'Jalabiyas',img:'images/jalabiya-plain.webp',colours:'White · Cream · Ash'},
- {name:'Embroidered Jalabiya',style:'Embroidered',cat:'jalabiyas',catName:'Jalabiyas',img:'images/jalabiya-embroidered.webp',colours:'White · Cream · Sky'},
- {name:'Custom Jalabiya',style:'Custom',cat:'jalabiyas',catName:'Jalabiyas',img:'images/jalabiya-custom.webp',colours:'Your choice',custom:true},
- {name:'Plain Senator',style:'Plain Senator',cat:'traditional',catName:'Traditional Wear',img:'images/traditional-plain-senator.webp',colours:'Black · Cream · Olive'},
- {name:'Kaftan',style:'Kaftan',cat:'traditional',catName:'Traditional Wear',img:'images/traditional-kaftan.webp',colours:'Cream · Navy · Wine'},
- {name:'Agbada',style:'Agbada',cat:'traditional',catName:'Traditional Wear',img:'images/traditional-agbada.webp',colours:'Navy · White · Wine'},
- {name:'Custom Traditional Wear',style:'Custom',cat:'traditional',catName:'Traditional Wear',img:'images/traditional-custom.webp',colours:'Your choice',custom:true}];
+ {name:'Single Blazer Suit',style:'Single Blazer',cat:'suits',catName:'Suits',img:'images/suit-single-blazer.webp?v=20261224b',colours:'Charcoal · Navy · Black · Grey'},
+ {name:'Double Breasted Suit',style:'Double Breasted',cat:'suits',catName:'Suits',img:'images/suit-double-breasted.webp?v=20261224b',colours:'Navy · Black · Charcoal'},
+ {name:'Embroidered Suit',style:'Embroidered',cat:'suits',catName:'Suits',img:'images/suit-embroidered.webp?v=20261224b',colours:'Black · Wine · Navy'},
+ {name:'Custom Made Suit',style:'Custom Made',cat:'suits',catName:'Suits',img:'images/suit-custom-made.webp?v=20261224b',colours:'Cream · Your choice',custom:true},
+ {name:'Plain Jalabiya',style:'Plain',cat:'jalabiyas',catName:'Jalabiyas',img:'images/jalabiya-plain.webp?v=20261224b',colours:'White · Cream · Ash'},
+ {name:'Embroidered Jalabiya',style:'Embroidered',cat:'jalabiyas',catName:'Jalabiyas',img:'images/jalabiya-embroidered.webp?v=20261224b',colours:'Sky · White · Cream'},
+ {name:'Custom Jalabiya',style:'Custom',cat:'jalabiyas',catName:'Jalabiyas',img:'images/jalabiya-custom.webp?v=20261224b',colours:'Burgundy · Your choice',custom:true},
+ {name:'Plain Senator',style:'Plain Senator',cat:'traditional',catName:'Traditional Wear',img:'images/traditional-plain-senator.webp?v=20261224b',colours:'Olive · Black · Cream'},
+ {name:'Kaftan',style:'Kaftan',cat:'traditional',catName:'Traditional Wear',img:'images/traditional-kaftan.webp?v=20261224b',colours:'Cream · Navy · Wine'},
+ {name:'Agbada',style:'Agbada',cat:'traditional',catName:'Traditional Wear',img:'images/traditional-agbada.webp?v=20261224b',colours:'Navy · White · Wine'},
+ {name:'Custom Traditional Wear',style:'Custom',cat:'traditional',catName:'Traditional Wear',img:'images/traditional-custom.webp?v=20261224b',colours:'Wine · Your choice',custom:true}];
 
 const forms={
  suit:{title:'Suit measurements',hint:'Measure over a light shirt. Keep the tape snug, not tight. Use inches or centimeters above.',
@@ -402,7 +402,7 @@ function cartCount(){return cart.reduce((a,p)=>a+(p.qty||1),0)}
 function renderCart(){
   document.getElementById('count').textContent=cartCount();
   document.getElementById('cartItems').innerHTML=cart.length
-    ? cart.map((p,i)=>`<div class="cart-item"><div class="cart-main"><img class="cart-thumb" src="${p.img||'images/suit.webp'}" alt="${p.name}"><div><h4>${p.name}</h4><span class="price">Price on request</span><div class="colours">${p.catName} · ${p.style||''} · ${p.colour||''} · ${p.fit||''} · ${p.size||'Made to measure'}</div></div></div><div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end"><span class="qty"><button onclick="changeQty(${i},-1)" aria-label="Reduce quantity">−</button><b>${p.qty||1}</b><button onclick="changeQty(${i},1)" aria-label="Increase quantity">+</button></span><button class="remove" onclick="removeItem(${i})">Remove</button></div></div>`).join('')
+    ? cart.map((p,i)=>`<div class="cart-item"><div class="cart-main"><img class="cart-thumb" src="${p.img||'images/home-hero.webp?v=20261224b'}" alt="${p.name}"><div><h4>${p.name}</h4><span class="price">Price on request</span><div class="colours">${p.catName} · ${p.style||''} · ${p.colour||''} · ${p.fit||''} · ${p.size||'Made to measure'}</div></div></div><div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end"><span class="qty"><button onclick="changeQty(${i},-1)" aria-label="Reduce quantity">−</button><b>${p.qty||1}</b><button onclick="changeQty(${i},1)" aria-label="Increase quantity">+</button></span><button class="remove" onclick="removeItem(${i})">Remove</button></div></div>`).join('')
     : '<p class="note">Your cart is empty. Choose a collection above and add a piece.</p>';
   const sum=document.getElementById('cartSummary');
   if(sum) sum.innerHTML=cart.length?`<b>Order summary</b><br>${cart.map(p=>`${p.qty||1} × ${p.name} (${p.style||''}), ${p.colour||''}, ${p.fit||''}, ${p.size||'Made to measure'}, price on request`).join('<br>')}<br><b>Total: price on request</b><br>Delivery cost confirmed by BTM on WhatsApp.`:'<b>Order summary</b><br>Nothing in cart yet.';
@@ -437,7 +437,7 @@ function openWa(text,statusId){
 }
 function orderOne(i){if(products[i].custom){customWhatsApp(i);return}const p=chosen(i);cart=[p];renderCart();goCheckout()}
 function goCheckout(){if(!cart.length){toast('Add a piece to cart first');go('collection');return}renderSummary();go('checkout')}
-function renderSummary(){const el=document.getElementById('orderSummary');if(!el)return;el.innerHTML=cart.length?cart.map(p=>`<div class="summary-item"><img src="${p.img||'images/suit.webp'}" alt="${p.name}"><span>${p.qty||1} × <b>${p.name}</b> (${p.style||''}), ${p.colour||''}, ${p.fit||''}, ${p.size||'Made to measure'}<br>Price on request</span></div>`).join('')+'<br><br><b>Total: price on request</b><br>Delivery cost confirmed by BTM on WhatsApp. Payment confirmed with BTM, nothing is charged here.':'Your cart is empty.'}
+function renderSummary(){const el=document.getElementById('orderSummary');if(!el)return;el.innerHTML=cart.length?cart.map(p=>`<div class="summary-item"><img src="${p.img||'images/home-hero.webp?v=20261224b'}" alt="${p.name}"><span>${p.qty||1} × <b>${p.name}</b> (${p.style||''}), ${p.colour||''}, ${p.fit||''}, ${p.size||'Made to measure'}<br>Price on request</span></div>`).join('')+'<br><br><b>Total: price on request</b><br>Delivery cost confirmed by BTM on WhatsApp. Payment confirmed with BTM, nothing is charged here.':'Your cart is empty.'}
 function placeOrder(){
   if(!cart.length){toast('Your cart is empty');return}
   const name=document.getElementById('cname').value.trim(),phone=document.getElementById('cphone').value.trim(),addr=document.getElementById('caddress').value.trim(),notes=document.getElementById('cnotes').value.trim();
@@ -488,6 +488,7 @@ function sendMeasurements(){
   openWa(`Hello BTM, my measurements for ${label}:\nName: ${name||'—'}\nPhone: ${phone||'—'}\n${ms}\nNotes: ${notes||'—'}`,'mstatus');
 }
 
+document.getElementById('homeCollectionBtn')?.addEventListener('click',function(e){e.preventDefault();go('collection')});
 document.getElementById('wa').value=waNumber();
 renderProducts();renderCart();setCat('suit');
 const start=location.hash.slice(1);
