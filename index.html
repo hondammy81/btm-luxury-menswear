@@ -90,6 +90,32 @@ input:focus,textarea:focus{outline:1px solid #d4af37;border-color:#d4af37}
 .checkout-wrap{max-width:760px}
 footer{padding:36px 20px 44px;text-align:center;color:#8a7f63;font-size:13px;border-top:1px solid #26200f}
 footer button{background:none;border:0;color:#d4af37;cursor:pointer;letter-spacing:.22em;font-size:16px}
+
+.collection-wrap{position:relative}
+.collection-menu{display:none;position:absolute;right:0;top:44px;background:#1c1c1c;border:1px solid #554a33;border-radius:16px;padding:8px;min-width:210px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:30}
+.collection-menu.on{display:block}
+.collection-menu button{display:block;width:100%;text-align:left}
+.choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:28px}
+.choice-card{background:#1c1c1c;border:1px solid #3a3325;border-radius:20px;overflow:hidden;cursor:pointer;text-align:left;color:#f3ead8;padding:0}
+.choice-card img{width:100%;height:340px;object-fit:cover;object-position:top;display:block}
+.choice-card div{padding:20px}.choice-card h3{color:#d4af37;font-size:26px;margin:0 0 6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:24px 0 4px}
+.filter-btn{background:transparent;color:#e8dcc0;border:1px solid #554a33;border-radius:999px;padding:8px 14px;cursor:pointer}
+.filter-btn.active{background:#d4af37;color:#141414;font-weight:bold}
+.filters select{width:auto;margin:0;padding:8px 12px}
+.product-layout{display:grid;grid-template-columns:minmax(280px,520px) 1fr;gap:30px;margin-top:26px}
+@media(max-width:760px){.product-layout{grid-template-columns:1fr}}
+.product-layout>img{width:100%;height:620px;object-fit:cover;object-position:top;border-radius:22px;border:1px solid #3a3325}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.chip{background:#1c1c1c;color:#e8dcc0;border:1px solid #554a33;border-radius:999px;padding:9px 14px;cursor:pointer}
+.chip.active{background:#d4af37;color:#141414;font-weight:bold}
+.measure-layout{display:grid;grid-template-columns:1fr;gap:18px}
+.figure-box{background:#f7f1e3;color:#26200f;border-radius:20px;padding:18px;margin-top:18px}
+.figure-box h3{color:#26200f}.figure-box .hint{color:#6b5d3a}
+.unit-row{display:flex;gap:8px;margin:14px 0}.unit-row button{flex:1}
+.cart-thumb{width:82px;height:104px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid #554a33;flex:0 0 auto}
+.cart-main{display:flex;gap:16px;align-items:center;min-width:0}
+.summary-item{display:flex;gap:12px;align-items:center;margin:10px 0}.summary-item img{width:52px;height:66px;object-fit:cover;object-position:top;border-radius:9px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#d4af37;color:#141414;
  padding:12px 22px;border-radius:999px;font-weight:bold;z-index:50;transition:transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.on{transform:translate(-50%,0)}
@@ -99,9 +125,12 @@ footer button{background:none;border:0;color:#d4af37;cursor:pointer;letter-spaci
   <button class="brand" onclick="go('home')" aria-label="BTM home">BTM<small>Boys To Men</small></button>
   <div class="links">
     <button data-nav="home" onclick="go('home')">Home</button>
-    <button data-nav="suits" onclick="go('suits')">Suits</button>
-    <button data-nav="jalabiyas" onclick="go('jalabiyas')">Jalabiyas</button>
-    <button data-nav="traditional" onclick="go('traditional')">Traditional</button>
+    <span class="collection-wrap"><button data-nav="collection" id="collectionBtn" onclick="toggleCollection(event)" aria-haspopup="true" aria-expanded="false">Collection ▾</button>
+      <span class="collection-menu" id="collectionMenu">
+        <button onclick="go('suits')">Suits</button>
+        <button onclick="go('jalabiyas')">Jalabiyas</button>
+        <button onclick="go('traditional')">Traditional Wear</button>
+      </span></span>
     <button data-nav="measure" onclick="go('measure')">Measurements</button>
     <button data-nav="cart" onclick="go('cart')">Cart (<span id="count">0</span>)</button>
     <button data-nav="checkout" onclick="goCheckout()">Checkout</button>
@@ -118,37 +147,73 @@ footer button{background:none;border:0;color:#d4af37;cursor:pointer;letter-spaci
     <div class="rule"></div>
     <p class="home-note">Suits, jalabiyas and traditional wear, cut to your measurements. Choose a collection to begin.</p>
     <div class="collections">
-      <button class="btn" onclick="go('suits')">Suits</button>
-      <button class="btn ghost" onclick="go('jalabiyas')">Jalabiyas</button>
-      <button class="btn ghost" onclick="go('traditional')">Traditional Wear</button>
+      <button class="btn" onclick="go('collection')">Collection</button>
+      <button class="btn ghost" onclick="go('measure')">Measurements</button>
     </div>
   </div>
 </div>
 
 <!-- COLLECTIONS (one category per view) -->
+<section class="view page" id="view-collection">
+  <p class="eyebrow">BTM Luxury Menswear</p><h2>Collection</h2>
+  <p class="lede">Choose one collection. Each opens on its own screen.</p>
+  <div class="choice-grid">
+    <button class="choice-card" onclick="go('suits')"><img src="images/suit-single-blazer.webp" alt="Suits"><div><h3>Suits</h3><p>Single blazer · Double breasted · Embroidered · Custom made</p></div></button>
+    <button class="choice-card" onclick="go('jalabiyas')"><img src="images/jalabiya-plain.webp" alt="Jalabiyas"><div><h3>Jalabiyas</h3><p>Plain · Embroidered · Custom</p></div></button>
+    <button class="choice-card" onclick="go('traditional')"><img src="images/traditional-agbada.webp" alt="Traditional wear"><div><h3>Traditional Wear</h3><p>Plain senator · Kaftan · Agbada · Custom</p></div></button>
+  </div>
+</section>
+
+
 <section class="view page" id="view-suits">
   <p class="eyebrow">Collection</p><h2>Suits</h2>
   <p class="lede">Placeholder designs for now. Real photos, style names and prices are coming. Every suit is made to your measurements.</p>
+  <div class="filters" aria-label="Filter suits"><button class="filter-btn active" data-filter="suits" data-style="All" onclick="filterStyle('suits','All',this)">All</button><button class="filter-btn" data-filter="suits" data-style="Single Blazer" onclick="filterStyle('suits','Single Blazer',this)">Single Blazer</button><button class="filter-btn" data-filter="suits" data-style="Double Breasted" onclick="filterStyle('suits','Double Breasted',this)">Double Breasted</button><button class="filter-btn" data-filter="suits" data-style="Embroidered" onclick="filterStyle('suits','Embroidered',this)">Embroidered</button><button class="filter-btn" data-filter="suits" data-style="Custom Made" onclick="filterStyle('suits','Custom Made',this)">Custom Made</button><label>Colour <select id="colourFilter-suits" onchange="filterStyle('suits',activeStyle['suits'])"><option>All colours</option><option>Black</option><option>Navy</option><option>White</option><option>Cream</option><option>Charcoal</option><option>Wine</option></select></label></div>
   <div class="grid" id="grid-suits"></div>
 </section>
 
 <section class="view page" id="view-jalabiyas">
   <p class="eyebrow">Collection</p><h2>Jalabiyas</h2>
   <p class="lede">Placeholder designs for now. Real photos, style names and prices are coming. Every jalabiya is made to your measurements.</p>
+  <div class="filters" aria-label="Filter jalabiyas"><button class="filter-btn active" data-filter="jalabiyas" data-style="All" onclick="filterStyle('jalabiyas','All',this)">All</button><button class="filter-btn" data-filter="jalabiyas" data-style="Plain" onclick="filterStyle('jalabiyas','Plain',this)">Plain</button><button class="filter-btn" data-filter="jalabiyas" data-style="Embroidered" onclick="filterStyle('jalabiyas','Embroidered',this)">Embroidered</button><button class="filter-btn" data-filter="jalabiyas" data-style="Custom" onclick="filterStyle('jalabiyas','Custom',this)">Custom</button><label>Colour <select id="colourFilter-jalabiyas" onchange="filterStyle('jalabiyas',activeStyle['jalabiyas'])"><option>All colours</option><option>Black</option><option>Navy</option><option>White</option><option>Cream</option><option>Charcoal</option><option>Wine</option></select></label></div>
   <div class="grid" id="grid-jalabiyas"></div>
 </section>
 
 <section class="view page" id="view-traditional">
   <p class="eyebrow">Collection</p><h2>Traditional Wear</h2>
   <p class="lede">Agbada, senator and kaftan sets. Placeholder designs for now, real photos, style names and prices are coming. Made to your measurements.</p>
+  <div class="filters" aria-label="Filter traditional"><button class="filter-btn active" data-filter="traditional" data-style="All" onclick="filterStyle('traditional','All',this)">All</button><button class="filter-btn" data-filter="traditional" data-style="Plain Senator" onclick="filterStyle('traditional','Plain Senator',this)">Plain Senator</button><button class="filter-btn" data-filter="traditional" data-style="Kaftan" onclick="filterStyle('traditional','Kaftan',this)">Kaftan</button><button class="filter-btn" data-filter="traditional" data-style="Agbada" onclick="filterStyle('traditional','Agbada',this)">Agbada</button><button class="filter-btn" data-filter="traditional" data-style="Custom" onclick="filterStyle('traditional','Custom',this)">Custom</button><label>Colour <select id="colourFilter-traditional" onchange="filterStyle('traditional',activeStyle['traditional'])"><option>All colours</option><option>Black</option><option>Navy</option><option>White</option><option>Cream</option><option>Charcoal</option><option>Wine</option></select></label></div>
   <div class="grid" id="grid-traditional"></div>
+</section>
+
+<section class="view page" id="view-product">
+  <button class="filter-btn" onclick="go(currentProductCat)">← Back to collection</button>
+  <div class="product-layout">
+    <img id="productImg" src="images/suit-single-blazer.webp" alt="Selected BTM style">
+    <div>
+      <p class="eyebrow" id="productCat">Collection</p><h2 id="productName">Style</h2>
+      <p class="price">Price on request</p>
+      <p class="lede" id="productDesc">Placeholder design. Real photos and prices are coming. Made to your measurements.</p>
+      <p class="step">Style</p><div class="chips" id="productStyles"></div>
+      <p class="step">Fit</p><div class="chips" id="productFits"></div>
+      <div class="opts">
+        <label>Colour<select id="productColour"></select></label>
+        <label>Size<select id="productSize"><option>Made to measure</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
+        <label>Quantity<select id="productQty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      </div>
+      <div class="actions">
+        <button class="add-btn" onclick="addProduct()">+ Add to cart</button>
+        <button class="wa-btn" onclick="orderProduct()">WhatsApp order</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- MEASUREMENTS (its own section) -->
 <section class="view page" id="view-measure">
   <div class="measure-wrap">
     <p class="eyebrow">Made to measure</p><h2>Your Measurements</h2>
-    <p class="lede">Pick what you are ordering, fill in your measurements in inches, then send them to BTM on WhatsApp. A tailor will confirm everything with you there.</p>
+    <p class="lede">Pick what you are ordering, fill in your measurements in inches or centimeters, then send them to BTM on WhatsApp. A tailor will confirm everything with you there.</p>
 
     <p class="step">Step 1 · What are you ordering?</p>
     <div class="cat-row" id="catRow">
@@ -157,9 +222,22 @@ footer button{background:none;border:0;color:#d4af37;cursor:pointer;letter-spaci
       <button class="cat-btn" data-cat="traditional" onclick="setCat('traditional')"><b>Traditional</b><span>Agbada, senator, kaftan</span></button>
     </div>
 
+    <div class="figure-box" aria-label="How to measure diagram">
+      <h3>How to measure</h3>
+      <p class="hint">Use the numbered points on the front and back figure. Measure close to your body, tape level, do not add extra.</p>
+      <div class="unit-row"><button class="filter-btn active" id="unitInches" onclick="setUnit('inches')">INCHES</button><button class="filter-btn" id="unitCm" onclick="setUnit('cm')">CENTIMETERS</button></div>
+      <svg viewBox="0 0 640 360" role="img" aria-label="Human figure front and back with numbered measurement points" style="width:100%;height:auto;display:block">
+        <defs><style>.body{fill:none;stroke:#8a6d2f;stroke-width:3;stroke-linecap:round}.pt{fill:#141414}.num{fill:#fff;font:700 11px Georgia;text-anchor:middle}.lab{fill:#26200f;font:13px Georgia}</style></defs>
+        <text x="150" y="24" class="lab" text-anchor="middle">FRONT</text><text x="470" y="24" class="lab" text-anchor="middle">BACK</text>
+        <g class="body"><circle cx="150" cy="52" r="24"/><path d="M150 76 V190 M92 104 L150 86 L208 104 M104 104 L82 190 M196 104 L218 190 M150 190 L116 326 M150 190 L184 326 M112 150 H188 M118 190 H182"/></g>
+        <g class="body"><circle cx="470" cy="52" r="24"/><path d="M470 76 V190 M412 104 L470 86 L528 104 M424 104 L402 190 M516 104 L538 190 M470 190 L436 326 M470 190 L504 326 M432 132 H508 M438 190 H502"/></g>
+        <g id="measurePoints"></g>
+      </svg>
+      <p class="hint" id="measureLegend"></p>
+    </div>
     <div class="panel">
       <h3 id="formTitle">Suit measurements</h3>
-      <p class="hint" id="formHint">Measure over a light shirt. Keep the tape snug, not tight. All measurements in inches.</p>
+      <p class="hint" id="formHint">Measure over a light shirt. Keep the tape snug, not tight. Use inches or centimeters above.</p>
       <p class="step" style="margin-top:0">Step 2 · Your measurements</p>
       <div class="fields" id="fields" style="margin-top:14px"></div>
 
@@ -248,27 +326,34 @@ footer button{background:none;border:0;color:#d4af37;cursor:pointer;letter-spaci
 
 <script>
 const products=[
- {name:'Classic Suit',cat:'suits',catName:'Suits',img:'images/suit.webp',colours:'Charcoal · Navy · Black'},
- {name:'Slim Fit Suit',cat:'suits',catName:'Suits',img:'images/suit.webp',colours:'Grey · Burgundy · Navy'},
- {name:'Embroidered Jalabiya',cat:'jalabiyas',catName:'Jalabiyas',img:'images/jalabiya.webp',colours:'White · Cream · Sky'},
- {name:'Plain Jalabiya',cat:'jalabiyas',catName:'Jalabiyas',img:'images/jalabiya.webp',colours:'White · Ash · Brown'},
- {name:'Agbada Set',cat:'traditional',catName:'Traditional Wear',img:'images/agbada.webp',colours:'Navy and gold · White · Wine'},
- {name:'Senator / Kaftan',cat:'traditional',catName:'Traditional Wear',img:'images/agbada.webp',colours:'Black · Olive · Cream'}];
+ {name:'Single Blazer Suit',style:'Single Blazer',cat:'suits',catName:'Suits',img:'images/suit-single-blazer.webp',colours:'Charcoal · Navy · Black'},
+ {name:'Double Breasted Suit',style:'Double Breasted',cat:'suits',catName:'Suits',img:'images/suit-double-breasted.webp',colours:'Navy · Black · Charcoal'},
+ {name:'Embroidered Suit',style:'Embroidered',cat:'suits',catName:'Suits',img:'images/suit-embroidered.webp',colours:'Black · Wine · Navy'},
+ {name:'Custom Made Suit',style:'Custom Made',cat:'suits',catName:'Suits',img:'images/suit-custom-made.webp',colours:'Your choice',custom:true},
+ {name:'Plain Jalabiya',style:'Plain',cat:'jalabiyas',catName:'Jalabiyas',img:'images/jalabiya-plain.webp',colours:'White · Cream · Ash'},
+ {name:'Embroidered Jalabiya',style:'Embroidered',cat:'jalabiyas',catName:'Jalabiyas',img:'images/jalabiya-embroidered.webp',colours:'White · Cream · Sky'},
+ {name:'Custom Jalabiya',style:'Custom',cat:'jalabiyas',catName:'Jalabiyas',img:'images/jalabiya-custom.webp',colours:'Your choice',custom:true},
+ {name:'Plain Senator',style:'Plain Senator',cat:'traditional',catName:'Traditional Wear',img:'images/traditional-plain-senator.webp',colours:'Black · Cream · Olive'},
+ {name:'Kaftan',style:'Kaftan',cat:'traditional',catName:'Traditional Wear',img:'images/traditional-kaftan.webp',colours:'Cream · Navy · Wine'},
+ {name:'Agbada',style:'Agbada',cat:'traditional',catName:'Traditional Wear',img:'images/traditional-agbada.webp',colours:'Navy · White · Wine'},
+ {name:'Custom Traditional Wear',style:'Custom',cat:'traditional',catName:'Traditional Wear',img:'images/traditional-custom.webp',colours:'Your choice',custom:true}];
 
 const forms={
- suit:{title:'Suit measurements',hint:'Measure over a light shirt. Keep the tape snug, not tight. All measurements in inches.',
-  fields:['Chest','Waist','Shoulder','Sleeve length','Jacket length','Trouser waist','Trouser length','Height']},
- jalabiya:{title:'Jalabiya measurements',hint:'Full length is from the shoulder down to where you want the hem to sit. All measurements in inches.',
-  fields:['Chest','Shoulder','Sleeve length','Full length','Height']},
- traditional:{title:'Traditional wear measurements',hint:'For agbada, senator and kaftan sets. Top length is shoulder to hem. All measurements in inches.',
-  fields:['Chest','Shoulder','Sleeve length','Top length','Trouser length','Cap size','Height']}};
+ suit:{title:'Suit measurements',hint:'Measure over a light shirt. Keep the tape snug, not tight. Use inches or centimeters above.',
+  fields:['Neck','Chest','Shoulder','Sleeve length','Bicep','Wrist','Stomach','Waist','Hips','Jacket length','Trouser waist','Trouser length']},
+ jalabiya:{title:'Jalabiya measurements',hint:'Full length is from the shoulder down to where you want the hem to sit. Use inches or centimeters above.',
+  fields:['Neck','Chest','Shoulder','Sleeve length','Bicep','Wrist','Stomach','Waist','Hips','Full length']},
+ traditional:{title:'Traditional wear measurements',hint:'For agbada, senator and kaftan sets. Top length is shoulder to hem. Use inches or centimeters above.',
+  fields:['Neck','Chest','Shoulder','Sleeve length','Bicep','Wrist','Stomach','Waist','Hips','Top length','Trouser length','Cap size']}};
 
 let cart=[]; try{cart=JSON.parse(localStorage.getItem('btmCart')||'[]')}catch(e){cart=[]}
-let currentCat='suit';
+let currentCat='suit'; let currentUnit='inches'; let activeStyle={suits:'All',jalabiyas:'All',traditional:'All'}; let currentProduct=0; let currentProductCat='suits'; let currentFit='Slim Fit';
 
-function go(view){
+function toggleCollection(e){e.stopPropagation();const m=document.getElementById('collectionMenu');m.classList.toggle('on');document.getElementById('collectionBtn').setAttribute('aria-expanded',m.classList.contains('on'))}
+document.addEventListener('click',e=>{if(!e.target.closest('.collection-wrap'))document.getElementById('collectionMenu')?.classList.remove('on')});
+function go(view){document.getElementById('collectionMenu')?.classList.remove('on');
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+view));
-  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===view));
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===view||(b.dataset.nav==='collection'&&['collection','suits','jalabiyas','traditional','product'].includes(view))));
   if(location.hash!=='#'+view) history.replaceState(null,'','#'+view);
   window.scrollTo({top:0,behavior:'instant'});
 }
@@ -276,42 +361,56 @@ window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(docu
 
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
 
+function filterStyle(cat,style,btn){activeStyle[cat]=style;document.querySelectorAll(`[data-filter="${cat}"]`).forEach(b=>b.classList.toggle('active',b.dataset.style===style));renderProducts()}
 function renderProducts(){
   ['suits','jalabiyas','traditional'].forEach(cat=>{
-    document.getElementById('grid-'+cat).innerHTML=products
-      .map((p,i)=>({p,i})).filter(x=>x.p.cat===cat)
-      .map(({p,i})=>`<article class="card">
-        <img src="${p.img}" alt="${p.name}">
+    const colour=document.getElementById('colourFilter-'+cat)?.value||'All colours';
+    const list=products.map((p,i)=>({p,i})).filter(x=>x.p.cat===cat&&(activeStyle[cat]==='All'||x.p.style===activeStyle[cat])&&(colour==='All colours'||x.p.colours.includes(colour)||x.p.custom));
+    document.getElementById('grid-'+cat).innerHTML=list.length?list.map(({p,i})=>`<article class="card">
+        <img src="${p.img}" alt="${p.name}" onclick="openProduct(${i})" style="cursor:pointer">
         <div class="body">
           <span class="badge">Placeholder design</span>
-          <h3>${p.name}</h3>
+          <h3>${p.name}</h3><p class="colours">Style: ${p.style}</p>
           <p class="price">Price on request</p>
           <p class="colours">Colours: ${p.colours}</p>
           <div class="opts">
             <label>Colour<select id="colour-${i}">${p.colours.split(' · ').map(c=>`<option>${c}</option>`).join('')}</select></label>
+            <label>Fit<select id="fit-${i}"><option>Slim Fit</option><option>Classic Fit</option><option>Modern Fit</option></select></label>
             <label>Size<select id="size-${i}"><option>Made to measure</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
             <label>Quantity<select id="qty-${i}">${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select></label>
           </div>
           <div class="actions">
-            <button class="add-btn" onclick="add(${i})">+ Add to cart</button>
-            <button class="wa-btn" onclick="orderOne(${i})">WhatsApp order</button>
+            <button class="add-btn" onclick="openProduct(${i})">View style</button>
+            ${p.custom?`<button class="wa-btn" onclick="customWhatsApp(${i})">Custom on WhatsApp</button>`:`<button class="add-btn" onclick="add(${i})">+ Add to cart</button><button class="wa-btn" onclick="orderOne(${i})">WhatsApp order</button>`}
           </div>
-        </div></article>`).join('');
+        </div></article>`).join(''):'<p class="note">No placeholder style matches that filter yet.</p>';
   });
 }
+function openProduct(i){currentProduct=i;const p=products[i];currentProductCat=p.cat;
+ document.getElementById('productImg').src=p.img;document.getElementById('productImg').alt=p.name;
+ document.getElementById('productCat').textContent=p.catName;document.getElementById('productName').textContent=p.name;
+ document.getElementById('productDesc').textContent=p.custom?'Custom made for you. Tap WhatsApp order and tell BTM exactly what you want.':'Placeholder design. Real photos and prices are coming. Made to your measurements.';
+ document.getElementById('productStyles').innerHTML=products.map((x,j)=>({x,j})).filter(x=>x.x.cat===p.cat).map(({x,j})=>`<button class="chip ${j===i?'active':''}" onclick="openProduct(${j})">${x.style}</button>`).join('');
+ document.getElementById('productFits').innerHTML=['Slim Fit','Classic Fit','Modern Fit'].map(f=>`<button class="chip ${f===currentFit?'active':''}" onclick="currentFit='${f}';openProduct(currentProduct)">${f}</button>`).join('');
+ document.getElementById('productColour').innerHTML=p.colours.split(' · ').map(c=>`<option>${c}</option>`).join('');
+ go('product');}
+function productChosen(){const p=products[currentProduct];return {...p,colour:document.getElementById('productColour').value,fit:currentFit,size:document.getElementById('productSize').value,qty:parseInt(document.getElementById('productQty').value,10)}}
+function addProduct(){const item=productChosen();if(item.custom){customWhatsApp(currentProduct);return}const ex=cart.find(p=>p.name===item.name&&p.colour===item.colour&&p.fit===item.fit&&p.size===item.size);if(ex)ex.qty=(ex.qty||1)+item.qty;else cart.push(item);renderCart();toast(item.name+' added to cart')}
+function orderProduct(){const item=productChosen();if(item.custom){customWhatsApp(currentProduct);return}cart=[item];renderCart();goCheckout()}
+function customWhatsApp(i){const p=products[i];openWa(`Hello BTM, I want a custom ${p.catName} style: ${p.name}. Please help me choose fabric, colour and measurements.`,'cstatus')}
 function cartCount(){return cart.reduce((a,p)=>a+(p.qty||1),0)}
 function renderCart(){
   document.getElementById('count').textContent=cartCount();
   document.getElementById('cartItems').innerHTML=cart.length
-    ? cart.map((p,i)=>`<div class="cart-item"><div><h4>${p.name}</h4><span class="price">Price on request</span><div class="colours">${p.catName} · ${p.colour||''} · ${p.size||'Made to measure'}</div></div><div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end"><span class="qty"><button onclick="changeQty(${i},-1)" aria-label="Reduce quantity">−</button><b>${p.qty||1}</b><button onclick="changeQty(${i},1)" aria-label="Increase quantity">+</button></span><button class="remove" onclick="removeItem(${i})">Remove</button></div></div>`).join('')
+    ? cart.map((p,i)=>`<div class="cart-item"><div class="cart-main"><img class="cart-thumb" src="${p.img||'images/suit.webp'}" alt="${p.name}"><div><h4>${p.name}</h4><span class="price">Price on request</span><div class="colours">${p.catName} · ${p.style||''} · ${p.colour||''} · ${p.fit||''} · ${p.size||'Made to measure'}</div></div></div><div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end"><span class="qty"><button onclick="changeQty(${i},-1)" aria-label="Reduce quantity">−</button><b>${p.qty||1}</b><button onclick="changeQty(${i},1)" aria-label="Increase quantity">+</button></span><button class="remove" onclick="removeItem(${i})">Remove</button></div></div>`).join('')
     : '<p class="note">Your cart is empty. Choose a collection above and add a piece.</p>';
   const sum=document.getElementById('cartSummary');
-  if(sum) sum.innerHTML=cart.length?`<b>Order summary</b><br>${cart.map(p=>`${p.qty||1} × ${p.name}, ${p.colour||''}, ${p.size||'Made to measure'}, price on request`).join('<br>')}<br><b>Total: price on request</b><br>Delivery cost confirmed by BTM on WhatsApp.`:'<b>Order summary</b><br>Nothing in cart yet.';
+  if(sum) sum.innerHTML=cart.length?`<b>Order summary</b><br>${cart.map(p=>`${p.qty||1} × ${p.name} (${p.style||''}), ${p.colour||''}, ${p.fit||''}, ${p.size||'Made to measure'}, price on request`).join('<br>')}<br><b>Total: price on request</b><br>Delivery cost confirmed by BTM on WhatsApp.`:'<b>Order summary</b><br>Nothing in cart yet.';
   try{localStorage.setItem('btmCart',JSON.stringify(cart))}catch(e){}
   renderSummary();
 }
-function chosen(i){const p=products[i];return {...p,colour:document.getElementById('colour-'+i)?.value||'',size:document.getElementById('size-'+i)?.value||'Made to measure',qty:parseInt(document.getElementById('qty-'+i)?.value||'1',10)}}
-function add(i){const item=chosen(i);const ex=cart.find(p=>p.name===item.name&&p.colour===item.colour&&p.size===item.size);if(ex)ex.qty=(ex.qty||1)+item.qty;else cart.push(item);renderCart();toast(item.name+' added to cart')}
+function chosen(i){const p=products[i];return {...p,colour:document.getElementById('colour-'+i)?.value||'',fit:document.getElementById('fit-'+i)?.value||'Slim Fit',size:document.getElementById('size-'+i)?.value||'Made to measure',qty:parseInt(document.getElementById('qty-'+i)?.value||'1',10)}}
+function add(i){const item=chosen(i);if(item.custom){customWhatsApp(i);return}const ex=cart.find(p=>p.name===item.name&&p.colour===item.colour&&p.fit===item.fit&&p.size===item.size);if(ex)ex.qty=(ex.qty||1)+item.qty;else cart.push(item);renderCart();toast(item.name+' added to cart')}
 function changeQty(i,d){cart[i].qty=Math.max(1,(cart[i].qty||1)+d);renderCart()}
 function removeItem(i){cart.splice(i,1);renderCart()}
 
@@ -336,9 +435,9 @@ function openWa(text,statusId){
   s.textContent='BTM WhatsApp number is still being added, so this cannot be sent yet. Your order is written out ready:\n\n'+text;
   s.scrollIntoView({behavior:'smooth',block:'center'});
 }
-function orderOne(i){const p=chosen(i);cart=[p];renderCart();goCheckout()}
-function goCheckout(){if(!cart.length){toast('Add a piece to cart first');go('suits');return}renderSummary();go('checkout')}
-function renderSummary(){const el=document.getElementById('orderSummary');if(!el)return;el.innerHTML=cart.length?cart.map(p=>`${p.qty||1} × <b>${p.name}</b>, ${p.colour||''}, ${p.size||'Made to measure'}<br>Price on request`).join('<br>')+'<br><br><b>Total: price on request</b><br>Delivery cost confirmed by BTM on WhatsApp. Payment confirmed with BTM, nothing is charged here.':'Your cart is empty.'}
+function orderOne(i){if(products[i].custom){customWhatsApp(i);return}const p=chosen(i);cart=[p];renderCart();goCheckout()}
+function goCheckout(){if(!cart.length){toast('Add a piece to cart first');go('collection');return}renderSummary();go('checkout')}
+function renderSummary(){const el=document.getElementById('orderSummary');if(!el)return;el.innerHTML=cart.length?cart.map(p=>`<div class="summary-item"><img src="${p.img||'images/suit.webp'}" alt="${p.name}"><span>${p.qty||1} × <b>${p.name}</b> (${p.style||''}), ${p.colour||''}, ${p.fit||''}, ${p.size||'Made to measure'}<br>Price on request</span></div>`).join('')+'<br><br><b>Total: price on request</b><br>Delivery cost confirmed by BTM on WhatsApp. Payment confirmed with BTM, nothing is charged here.':'Your cart is empty.'}
 function placeOrder(){
   if(!cart.length){toast('Your cart is empty');return}
   const name=document.getElementById('cname').value.trim(),phone=document.getElementById('cphone').value.trim(),addr=document.getElementById('caddress').value.trim(),notes=document.getElementById('cnotes').value.trim();
@@ -350,7 +449,7 @@ function placeOrder(){
 Order reference: ${ref}
 
 Items:
-`+cart.map(p=>`- ${p.qty||1} x ${p.name} (${p.catName}), colour ${p.colour||'-'}, size ${p.size||'Made to measure'}, price on request`).join(String.fromCharCode(10))+`
+`+cart.map(p=>`- ${p.qty||1} x ${p.name} (${p.catName}, ${p.style||''}), colour ${p.colour||'-'}, fit ${p.fit||'-'}, size ${p.size||'Made to measure'}, price on request`).join(String.fromCharCode(10))+`
 Total: price on request
 
 Name: ${name}
@@ -366,17 +465,23 @@ Please confirm price, delivery cost and payment details.`;
 }
 function checkout(){goCheckout()}
 
+function setUnit(u){currentUnit=u;document.getElementById('unitInches').classList.toggle('active',u==='inches');document.getElementById('unitCm').classList.toggle('active',u==='cm');setCat(currentCat)}
 function setCat(c){
   currentCat=c;
   document.querySelectorAll('.cat-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===c));
   document.getElementById('formTitle').textContent=forms[c].title;
   document.getElementById('formHint').textContent=forms[c].hint;
+  const unit=currentUnit==='inches'?'inches':'cm';
   document.getElementById('fields').innerHTML=forms[c].fields
-    .map(f=>`<label>${f} (inches)<input data-m="${f}" inputmode="decimal" placeholder="—"></label>`).join('');
+    .map((f,i)=>`<label>${i+1}. ${f} (${unit})<input data-m="${f}" inputmode="decimal" placeholder="—"></label>`).join('');
+  const pts=[[150,82],[150,122],[104,104],[88,150],[96,168],[82,192],[150,150],[150,176],[150,196],[218,150],[150,206],[150,286]];
+  document.getElementById('measurePoints').innerHTML=forms[c].fields.map((f,i)=>{const q=pts[i]||[150,120+i*12];return `<circle class="pt" cx="${q[0]}" cy="${q[1]}" r="11"/><text class="num" x="${q[0]}" y="${q[1]+4}">${i+1}</text>`}).join('')
+   + forms[c].fields.map((f,i)=>`<circle class="pt" cx="${470+(i%2?34:-34)}" cy="${92+i*18}" r="10"/><text class="num" x="${470+(i%2?34:-34)}" y="${96+i*18}">${i+1}</text>`).join('');
+  document.getElementById('measureLegend').textContent=forms[c].fields.map((f,i)=>`${i+1} ${f}`).join(' · ');
 }
 function sendMeasurements(){
   const label={suit:'Suit',jalabiya:'Jalabiya',traditional:'Traditional wear'}[currentCat];
-  const ms=[...document.querySelectorAll('[data-m]')].map(i=>i.dataset.m+': '+(i.value.trim()||'—')).join('\n');
+  const ms=[...document.querySelectorAll('[data-m]')].map(i=>i.dataset.m+': '+(i.value.trim()||'—')+' '+(currentUnit==='inches'?'inches':'cm')).join('\n');
   const name=document.getElementById('mname').value.trim();
   const phone=document.getElementById('mphone').value.trim();
   const notes=document.getElementById('mnotes').value.trim();
