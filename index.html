@@ -169,6 +169,7 @@ footer p{line-height:1.7;font-size:14px}
 }
 /* Tboy 2026-12-27: kaftan/jalabiya footwear wrong, crop above footwear until his real high quality images arrive */
 .card img[src*='jalabiya'],.card img[src*='kaftan'],.choice-card img[src*='jalabiya']{height:auto;aspect-ratio:1.05;object-position:center top}.mini-grid img[src*='jalabiya'],.mini-grid img[src*='jalabiya'],.mini-grid img[src*='kaftan']{object-position:center top;height:auto;aspect-ratio:.92}
+.backbar{max-width:1220px;margin:auto;padding:14px 22px 0}.backbar button{background:#fff;border:1px solid #111;padding:10px 18px;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:bold;cursor:pointer}.backbar button:hover{background:#111;color:#fff}
 </style></head><body>
 <nav>
   <button class="brand" onclick="go('home')" aria-label="BTM home"><span class="crown">♛</span>BTM<small>BOYS TO MEN</small></button>
@@ -186,6 +187,7 @@ footer p{line-height:1.7;font-size:14px}
     <button class="admin-link" data-nav="admin" onclick="go('admin')">Admin</button>
   </div>
 </nav>
+<div class="backbar" id="backBar" style="display:none"><button onclick="goBack()">← Back</button></div>
 
 <!-- HOME -->
 <div class="view" id="view-home">
@@ -516,12 +518,16 @@ function renderProducts(){
 }
 function toggleCollection(e){e.stopPropagation();const m=document.getElementById('collectionMenu');m.classList.toggle('on');document.getElementById('collectionBtn').setAttribute('aria-expanded',m.classList.contains('on'))}
 document.addEventListener('click',e=>{if(!e.target.closest('.collection-wrap'))document.getElementById('collectionMenu')?.classList.remove('on')});
+let viewStack=[],currentView='home',suppressPush=false;
+function goBack(){const prev=viewStack.pop();if(prev){suppressPush=true;go(prev);suppressPush=false}}
 function go(view){document.getElementById('collectionMenu')?.classList.remove('on');
+ if(!suppressPush&&currentView&&currentView!==view)viewStack.push(currentView);
+ currentView=view;document.getElementById('backBar').style.display=viewStack.length?'block':'none';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+view));
  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===view||(b.dataset.nav==='collection'&&['collection','suits','jalabiyas','traditional','product'].includes(view))));
- if(location.hash!=='#'+view)history.replaceState(null,'','#'+view);
+ if(location.hash!=='#'+view){if(suppressPush)history.replaceState(null,'','#'+view);else history.pushState({view},'','#'+view)}
  window.scrollTo({top:0,behavior:'instant'});}
-window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(document.getElementById('view-'+v))go(v)});
+window.addEventListener('popstate',()=>{const v=location.hash.slice(1)||'home';if(document.getElementById('view-'+v)){viewStack.pop();suppressPush=true;go(v);suppressPush=false}});
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
 
 function openProduct(i){currentProduct=i;const p=products[i];currentProductCat=p.cat;currentColour=p.colours[0];
