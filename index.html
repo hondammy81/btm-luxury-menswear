@@ -269,11 +269,11 @@ footer p{line-height:1.7;font-size:14px}
 <section class="view page" id="view-measure">
   <p class="eyebrow">Made to measure</p><h2>Measurements</h2>
   <p class="lede">Select your category, follow the numbered figure, then send your measurements to BTM on WhatsApp.</p>
-  <div class="panel" style="margin-top:24px"><h3>What exactly do you want to measure?</h3><p class="hint">Pick one. The figure and the numbered points will match that garment.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px" class="measure-pick">
+  <div class="panel" id="measureQuestion" style="margin-top:24px"><h3>What exactly do you want to measure?</h3><p class="hint">Pick one. The figure and the numbered points will match that garment.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px" class="measure-pick">
 <button class="cat-btn" data-cat="suit" onclick="pickMeasure('suit')"><b>A Suit</b><span>Jacket and trousers figure</span></button>
 <button class="cat-btn" data-cat="jalabiya" onclick="pickMeasure('jalabiya')"><b>A Jalabiya</b><span>Full length robe figure</span></button>
 <button class="cat-btn" data-cat="traditional" onclick="pickMeasure('traditional')"><b>Traditional Wear</b><span>Senator, kaftan, agbada figure</span></button></div></div>
-<div class="measure-layout" id="measureWork" style="display:none">
+<div id="measureWork" style="display:none"><button class="btn ghost" onclick="document.getElementById('measureWork').style.display='none';document.getElementById('measureQuestion').style.display='block';window.scrollTo({top:0})">← Change garment</button><div class="measure-layout">
     <div class="panel">
       <h3>Select Category</h3>
       <button class="cat-btn active" data-cat="suit" onclick="setCat('suit')"><b>Suits</b><span>Jacket and trousers</span></button>
@@ -305,7 +305,7 @@ footer p{line-height:1.7;font-size:14px}
       </div>
       <div style="margin-top:22px"><button class="wa-btn" onclick="sendMeasurements()">Send Measurements on WhatsApp</button><div class="status" id="mstatus"></div></div>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <!-- CART -->
@@ -606,7 +606,7 @@ function openWa(text,statusId){const n=waNumber();
  if(n){window.open('https://wa.me/'+n+'?text='+encodeURIComponent(text),'_blank');return}
  const s=document.getElementById(statusId);if(s){s.classList.add('on');s.textContent='BTM WhatsApp number is still being added.\n\n'+text}}
 
-function pickMeasure(c){document.getElementById('measureWork').style.display='grid';setCat(c);document.getElementById('measureWork').scrollIntoView({behavior:'smooth'})}
+function pickMeasure(c){document.getElementById('measureQuestion').style.display='none';document.getElementById('measureWork').style.display='grid';window.scrollTo({top:0,behavior:'instant'});setCat(c);}
 function setUnit(u){currentUnit=u;document.getElementById('unitInches').classList.toggle('active',u==='inches');document.getElementById('unitCm').classList.toggle('active',u==='cm');setCat(currentCat)}
 function setCat(c){currentCat=c;
  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===c));
@@ -616,10 +616,9 @@ function setCat(c){currentCat=c;
  const front=[[150,82],[150,122],[104,102],[78,150],[92,174],[78,202],[150,150],[150,176],[150,198],[222,150],[108,216],[196,330]];
  const back=[[470,82],[470,132],[524,102],[542,150],[528,174],[542,202],[470,150],[470,176],[470,198],[398,150],[428,216],[516,330]];
  const pts=forms[c].fields.map((f,i)=>{const q=front[i]||[150,120+i*14];return`<circle class="pt" cx="${q[0]}" cy="${q[1]}" r="11"/><text class="num" x="${q[0]}" y="${q[1]+4}">${i+1}</text>`}).join('')
-  +forms[c].fields.map((f,i)=>{const q=back[i]||[470,120+i*14];return`<circle class="pt" cx="${q[0]}" cy="${q[1]}" r="11"/><text class="num" x="${q[0]}" y="${q[1]+4}">${i+1}</text>`}).join('');
- const G={suit:'<path d="M112 92 L150 150 L188 92 L196 210 L104 210 Z M150 150 L150 210 M122 210 L128 348 L146 348 L150 240 L154 348 L172 348 L178 210 M432 92 L470 150 L508 92 L516 210 L424 210 Z M442 210 L448 348 L466 348 L470 240 L474 348 L492 348 L498 210" fill="rgba(17,17,17,.08)" stroke="#111" stroke-width="2"/>',
-jalabiya:'<path d="M114 92 Q150 80 186 92 L198 340 L102 340 Z M434 92 Q470 80 506 92 L518 340 L422 340 Z" fill="rgba(184,145,47,.14)" stroke="#8a6d1f" stroke-width="2"/>',
-traditional:'<path d="M112 92 Q150 80 188 92 L192 262 L108 262 Z M124 262 L130 348 L146 348 L150 276 L154 348 L170 348 L176 262 M432 92 Q470 80 508 92 L512 262 L428 262 Z M444 262 L450 348 L466 348 L470 276 L474 348 L490 348 L496 262" fill="rgba(184,145,47,.12)" stroke="#8a6d1f" stroke-width="2"/>'};
+ const G={suit:'<path d="M112 92 L150 150 L188 92 L196 210 L104 210 Z M150 150 L150 210 M122 210 L128 348 L146 348 L150 240 L154 348 L172 348 L178 210 M432 92 L470 150 L508 92 L516 210 L424 210 Z M442 210 L448 348 L466 348 L470 240 L474 348 L492 348 L498 210" fill="#2a2a2a" stroke="#111" stroke-width="2"/>',
+jalabiya:'<path d="M114 92 Q150 80 186 92 L198 340 L102 340 Z M434 92 Q470 80 506 92 L518 340 L422 340 Z" fill="#f7f2e4" stroke="#8a6d1f" stroke-width="2"/>',
+traditional:'<path d="M112 92 Q150 80 188 92 L192 262 L108 262 Z M124 262 L130 348 L146 348 L150 276 L154 348 L170 348 L176 262 M432 92 Q470 80 508 92 L512 262 L428 262 Z M444 262 L450 348 L466 348 L470 276 L474 348 L490 348 L496 262" fill="#3f4a3a" stroke="#8a6d1f" stroke-width="2"/>'};
  document.getElementById('garmentFigure').innerHTML=G[c]||'';
  document.getElementById('measurePoints').innerHTML='<line class="lead" x1="108" y1="216" x2="146" y2="210"/><line class="lead" x1="196" y1="330" x2="172" y2="336"/><line class="lead" x1="428" y1="216" x2="464" y2="210"/><line class="lead" x1="516" y1="330" x2="492" y2="336"/>'+pts;}
 function sendMeasurements(){
