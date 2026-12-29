@@ -603,7 +603,7 @@ function saveWa(){const n=document.getElementById('wa').value.replace(/[^0-9]/g,
  const s=document.getElementById('astatus');s.classList.add('on');s.textContent=n?'Saved. Every WhatsApp order button now opens wa.me/'+n+'.':'Cleared. Default BTM number will be used.'}
 function testWa(){window.open('https://wa.me/'+waNumber()+'?text='+encodeURIComponent('Hello BTM, testing the order number from the website.'),'_blank')}
 function openWa(text,statusId){const n=waNumber();
- if(n){window.open('https://wa.me/'+n+'?text='+encodeURIComponent(text),'_blank');return}
+ if(n){window.location.href='https://wa.me/'+n+'?text='+encodeURIComponent(text);return}
  const s=document.getElementById(statusId);if(s){s.classList.add('on');s.textContent='BTM WhatsApp number is still being added.\n\n'+text}}
 
 function pickMeasure(c){document.getElementById('measureQuestion').style.display='none';document.getElementById('measureWork').style.display='grid';window.scrollTo({top:0,behavior:'instant'});setCat(c);}
