@@ -167,6 +167,8 @@ footer p{line-height:1.7;font-size:14px}
  .cart-table th,.cart-table td{padding:10px 7px}.cart-thumb{width:52px;height:68px}
  .footer-grid{grid-template-columns:1fr}.page{padding:30px 16px 52px}
 }
+/* Tboy 2026-12-27: kaftan/jalabiya footwear wrong, crop above footwear until his real high quality images arrive */
+.card img[src*='jalabiya'],.card img[src*='kaftan'],.choice-card img[src*='jalabiya'],.mini-grid img[src*='jalabiya'],.mini-grid img[src*='kaftan']{object-position:center 8%}
 </style></head><body>
 <nav>
   <button class="brand" onclick="go('home')" aria-label="BTM home"><span class="crown">♛</span>BTM<small>BOYS TO MEN</small></button>
@@ -279,10 +281,10 @@ footer p{line-height:1.7;font-size:14px}
       <div class="unit-row"><button id="unitInches" class="active" onclick="setUnit('inches')">INCHES</button><button id="unitCm" onclick="setUnit('cm')">CENTIMETERS</button></div>
       <div class="measure-split">
         <ol class="measure-list" id="measureList"></ol>
-        <svg viewBox="0 0 640 380" role="img" aria-label="Human figure front and back with numbered measurement points" style="width:100%;height:auto;display:block;background:#fffdf7">
-          <defs><style>.body{fill:none;stroke:#b39a5e;stroke-width:2.5;stroke-linecap:round}.pt{fill:#111}.num{fill:#fff;font:700 11px Arial;text-anchor:middle}.lab{fill:#7a6a45;font:700 12px Arial;letter-spacing:2px}</style></defs>
+        <svg viewBox="0 0 640 420" role="img" aria-label="Human figure front and back with numbered measurement points" style="width:100%;height:auto;display:block;background:#fffdf7">
+          <defs><style>.body{fill:none;stroke:#b39a5e;stroke-width:2.5;stroke-linecap:round}.sil{fill:#f3ead8;stroke:#b39a5e;stroke-width:2}.lead{stroke:#b8912f;stroke-width:1.4;stroke-dasharray:3 3}.pt{fill:#111}.num{fill:#fff;font:700 11px Arial;text-anchor:middle}.lab{fill:#7a6a45;font:700 12px Arial;letter-spacing:2px}</style></defs>
           <text x="150" y="22" class="lab" text-anchor="middle">FRONT</text><text x="470" y="22" class="lab" text-anchor="middle">BACK</text>
-          <g class="body"><circle cx="150" cy="52" r="23"/><path d="M150 75 V195 M96 102 L150 84 L204 102 M106 102 L84 196 M194 102 L216 196 M150 195 L118 340 M150 195 L182 340 M112 148 H188 M120 195 H180 M118 340 H140 M160 340 H184"/></g>
+          <g class="sil"><path d="M118 96 Q150 78 182 96 L196 108 L214 200 L192 206 L184 150 L188 210 L176 352 L154 352 L150 232 L146 352 L124 352 L112 210 L116 150 L108 206 L86 200 L104 108 Z"/><path d="M438 96 Q470 78 502 96 L516 108 L534 200 L512 206 L504 150 L508 210 L496 352 L474 352 L470 232 L466 352 L444 352 L432 210 L436 150 L428 206 L406 200 L424 108 Z"/></g><g class="body"><circle cx="150" cy="52" r="23"/><path d="M150 75 V195 M96 102 L150 84 L204 102 M106 102 L84 196 M194 102 L216 196 M150 195 L118 340 M150 195 L182 340 M112 148 H188 M120 195 H180 M118 340 H140 M160 340 H184"/></g>
           <g class="body"><circle cx="470" cy="52" r="23"/><path d="M470 75 V195 M416 102 L470 84 L524 102 M426 102 L404 196 M514 102 L536 196 M470 195 L438 340 M470 195 L502 340 M434 132 H506 M440 195 H500 M438 340 H460 M480 340 H504"/></g>
           <g id="measurePoints"></g>
         </svg>
@@ -600,11 +602,11 @@ function setCat(c){currentCat=c;
  const unit=currentUnit==='inches'?'inches':'cm';
  document.getElementById('measureList').innerHTML=forms[c].fields.map(f=>`<li>${f}</li>`).join('');
  document.getElementById('fields').innerHTML=forms[c].fields.map((f,i)=>`<label>${i+1}. ${f} (${unit})<input data-m="${f}" inputmode="decimal" placeholder="—"></label>`).join('');
- const front=[[150,82],[150,122],[104,102],[86,150],[94,172],[84,196],[150,150],[150,176],[150,196],[216,150],[150,208],[150,292]];
- const back=[[470,82],[470,132],[524,102],[536,150],[528,172],[536,196],[470,150],[470,176],[470,196],[404,150],[470,208],[470,292]];
+ const front=[[150,82],[150,122],[104,102],[78,150],[92,174],[78,202],[150,150],[150,176],[150,198],[222,150],[108,216],[196,330]];
+ const back=[[470,82],[470,132],[524,102],[542,150],[528,174],[542,202],[470,150],[470,176],[470,198],[398,150],[428,216],[516,330]];
  const pts=forms[c].fields.map((f,i)=>{const q=front[i]||[150,120+i*14];return`<circle class="pt" cx="${q[0]}" cy="${q[1]}" r="11"/><text class="num" x="${q[0]}" y="${q[1]+4}">${i+1}</text>`}).join('')
   +forms[c].fields.map((f,i)=>{const q=back[i]||[470,120+i*14];return`<circle class="pt" cx="${q[0]}" cy="${q[1]}" r="11"/><text class="num" x="${q[0]}" y="${q[1]+4}">${i+1}</text>`}).join('');
- document.getElementById('measurePoints').innerHTML=pts;}
+ document.getElementById('measurePoints').innerHTML='<line class="lead" x1="108" y1="216" x2="146" y2="210"/><line class="lead" x1="196" y1="330" x2="172" y2="336"/><line class="lead" x1="428" y1="216" x2="464" y2="210"/><line class="lead" x1="516" y1="330" x2="492" y2="336"/>'+pts;}
 function sendMeasurements(){
  const label={suit:'Suits',jalabiya:'Jalabiyas',traditional:'Traditional Wear'}[currentCat];
  const ms=[...document.querySelectorAll('[data-m]')].map(i=>i.dataset.m+': '+(i.value.trim()||'—')+' '+(currentUnit==='inches'?'inches':'cm')).join('\n');
